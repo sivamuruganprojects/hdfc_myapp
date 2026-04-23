@@ -1,0 +1,7 @@
+
+ docker exec hdfc-v1-backend python /app/import_user_account_data.py - import databse data
+
+
+ https://netbanking.hdfcbank.com/netbanking/ - old login url
+
+ http://127.0.0.1:3000/admin-login - admin login

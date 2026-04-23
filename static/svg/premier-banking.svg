@@ -1,0 +1,12 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bank/building columns -->
+  <!-- Roof triangle -->
+  <path d="M2 7.5L10 2L18 7.5H2Z" fill="#A3BAF9"/>
+  <!-- Base platform -->
+  <rect x="2" y="16" width="16" height="1.8" rx="0.5" fill="#A3BAF9"/>
+  <!-- 4 columns -->
+  <rect x="3.5" y="8.5" width="2" height="7" rx="0.4" fill="#A3BAF9"/>
+  <rect x="7.2" y="8.5" width="2" height="7" rx="0.4" fill="#A3BAF9"/>
+  <rect x="10.8" y="8.5" width="2" height="7" rx="0.4" fill="#A3BAF9"/>
+  <rect x="14.5" y="8.5" width="2" height="7" rx="0.4" fill="#A3BAF9"/>
+</svg>

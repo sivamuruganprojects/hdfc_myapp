@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneficiary Management - HDFC Admin</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: rgba(255,255,255,0.2); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; text-decoration: none; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; margin-right: 10px; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-success { background: #2ecc71; color: white; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; font-weight: 600; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
+        .modal-content { background: white; max-width: 500px; margin: 50px auto; padding: 30px; border-radius: 10px; max-height: 90vh; overflow-y: auto; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 500; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .filter-section { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; }
+        .info-box { background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px; color: #1976d2; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>📋 Beneficiary Management</h1>
+            <a href="/admin-dashboard" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="info-box">
+            <strong>ℹ️ How it works:</strong> Users can only transfer money to beneficiaries they have added. Beneficiaries are other users' accounts in the system. When adding a beneficiary, select the user and then choose which account of another user they want to add as a beneficiary.
+        </div>
+        
+        <div class="card">
+            <div class="filter-section">
+                <label>Filter by User:</label>
+                <select id="userFilter" onchange="loadBeneficiaries()">
+                    <option value="">All Users</option>
+                </select>
+                <button class="btn btn-success" onclick="showCreateModal()">+ Add Beneficiary</button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div id="beneficiariesList">Loading beneficiaries...</div>
+        </div>
+    </div>
+
+    <!-- Add Beneficiary Modal -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <h2>Add Beneficiary</h2>
+            <form id="createForm">
+                <div class="form-group">
+                    <label>Select User (Who is adding the beneficiary) *</label>
+                    <select name="customer_id" id="customerSelect" required>
+                        <option value="">-- Select User --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Select Beneficiary (Another User's Account) *</label>
+                    <select name="beneficiary_account" id="beneficiaryAccountSelect" required onchange="updateBeneficiaryDetails()">
+                        <option value="">-- Select Account --</option>
+                    </select>
+                    <small style="color: #666;">Only accounts of other users (not the current user) will be shown</small>
+                </div>
+                <input type="hidden" name="beneficiary_name" id="beneficiaryName">
+                <div class="form-group">
+                    <label>Account Details (Auto-filled)</label>
+                    <input type="text" id="accountDetails" readonly style="background: #f5f5f5;" placeholder="Select an account first">
+                </div>
+                <div class="form-group">
+                    <label>Nickname (Optional)</label>
+                    <input type="text" name="nickname" placeholder="e.g., Brother, Sister, Friend, Business Partner">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Beneficiary</button>
+                <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        if (!localStorage.getItem('adminToken')) window.location.href = '/admin-login';
+
+        let allAccounts = [];
+        let allUsers = [];
+
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/admin/users');
+                allUsers = await response.json();
+                
+                const filterSelect = document.getElementById('userFilter');
+                const customerSelect = document.getElementById('customerSelect');
+                
+                allUsers.forEach(user => {
+                    const option1 = document.createElement('option');
+                    option1.value = user.customer_id;
+                    option1.textContent = `${user.name} (${user.customer_id})`;
+                    filterSelect.appendChild(option1);
+                    
+                    const option2 = document.createElement('option');
+                    option2.value = user.customer_id;
+                    option2.textContent = `${user.name} (${user.customer_id})`;
+                    customerSelect.appendChild(option2);
+                });
+                
+                // Load all accounts for beneficiary selection
+                await loadAllAccounts();
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        async function loadAllAccounts() {
+            try {
+                const response = await fetch('/api/admin/accounts');
+                allAccounts = await response.json();
+            } catch (error) {
+                console.error('Error loading accounts:', error);
+            }
+        }
+
+        function updateBeneficiaryAccountDropdown() {
+            const selectedUserId = document.getElementById('customerSelect').value;
+            const beneficiarySelect = document.getElementById('beneficiaryAccountSelect');
+            
+            // Clear existing options
+            beneficiarySelect.innerHTML = '<option value="">-- Select Account --</option>';
+            
+            if (!selectedUserId) {
+                return;
+            }
+            
+            // Filter accounts: exclude current user's accounts
+            const availableAccounts = allAccounts.filter(acc => acc.customer_id !== selectedUserId);
+            
+            if (availableAccounts.length === 0) {
+                beneficiarySelect.innerHTML = '<option value="">No other accounts available</option>';
+                return;
+            }
+            
+            availableAccounts.forEach(account => {
+                const option = document.createElement('option');
+                option.value = account.account_number;
+                option.textContent = `${account.customer_name || account.customer_id} - ${account.account_number} (₹${parseFloat(account.balance).toLocaleString('en-IN')})`;
+                option.dataset.customerName = account.customer_name || account.customer_id;
+                option.dataset.accountType = account.account_type;
+                option.dataset.ifsc = account.ifsc_code;
+                beneficiarySelect.appendChild(option);
+            });
+        }
+
+        function updateBeneficiaryDetails() {
+            const select = document.getElementById('beneficiaryAccountSelect');
+            const selectedOption = select.options[select.selectedIndex];
+            
+            if (selectedOption.value) {
+                const customerName = selectedOption.dataset.customerName;
+                const accountType = selectedOption.dataset.accountType;
+                const ifsc = selectedOption.dataset.ifsc;
+                
+                document.getElementById('beneficiaryName').value = customerName;
+                document.getElementById('accountDetails').value = `${customerName} - ${accountType} Account - IFSC: ${ifsc}`;
+            } else {
+                document.getElementById('beneficiaryName').value = '';
+                document.getElementById('accountDetails').value = '';
+            }
+        }
+
+        // Update beneficiary dropdown when user is selected
+        document.getElementById('customerSelect').addEventListener('change', updateBeneficiaryAccountDropdown);
+
+        async function loadBeneficiaries() {
+            try {
+                const customerId = document.getElementById('userFilter').value;
+                const url = customerId ? `/api/admin/beneficiaries?customer_id=${customerId}` : '/api/admin/beneficiaries';
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    document.getElementById('beneficiariesList').innerHTML = `
+                        <div style="padding: 20px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 5px;">
+                            <h3 style="color: #856404;">⚠️ Beneficiaries Table Not Found</h3>
+                            <p style="color: #856404; margin: 10px 0;">The beneficiaries table doesn't exist in your database yet.</p>
+                            <p style="color: #856404; margin: 10px 0;"><strong>To fix this, run:</strong></p>
+                            <pre style="background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto;">docker-compose exec backend python create_accounts_table.py</pre>
+                            <p style="color: #856404; margin: 10px 0;">This will create both accounts and beneficiaries tables.</p>
+                            <p style="color: #dc3545; margin: 10px 0;"><strong>Error:</strong> ${error.detail}</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const beneficiaries = await response.json();
+                
+                if (beneficiaries.length === 0) {
+                    document.getElementById('beneficiariesList').innerHTML = '<p>No beneficiaries found. Add your first beneficiary!</p>';
+                    return;
+                }
+                
+                let html = '<table><thead><tr><th>User</th><th>Beneficiary Name</th><th>Account Number</th><th>IFSC Code</th><th>Bank</th><th>Nickname</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+                
+                beneficiaries.forEach(ben => {
+                    // Find user name
+                    const user = allUsers.find(u => u.customer_id === ben.customer_id);
+                    const userName = user ? user.name : ben.customer_id;
+                    
+                    html += `<tr>
+                        <td>${userName} (${ben.customer_id})</td>
+                        <td>${ben.beneficiary_name}</td>
+                        <td>${ben.beneficiary_account}</td>
+                        <td>${ben.beneficiary_ifsc}</td>
+                        <td>${ben.beneficiary_bank || 'HDFC Bank'}</td>
+                        <td>${ben.nickname || '-'}</td>
+                        <td><span style="color: ${ben.status === 'ACTIVE' ? '#2ecc71' : '#e74c3c'}">${ben.status}</span></td>
+                        <td>
+                            <button class="btn btn-danger" onclick="deleteBeneficiary('${ben.id}', '${ben.beneficiary_name}')">Delete</button>
+                        </td>
+                    </tr>`;
+                });
+                
+                html += '</tbody></table>';
+                document.getElementById('beneficiariesList').innerHTML = html;
+            } catch (error) {
+                document.getElementById('beneficiariesList').innerHTML = `
+                    <div style="padding: 20px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px;">
+                        <h3 style="color: #721c24;">❌ Error Loading Beneficiaries</h3>
+                        <p style="color: #721c24;">Error: ${error.message}</p>
+                    </div>
+                `;
+                console.error('Error:', error);
+            }
+        }
+
+        function showCreateModal() {
+            document.getElementById('createModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('createModal').style.display = 'none';
+            document.getElementById('createForm').reset();
+        }
+
+        document.getElementById('createForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Get IFSC from selected account
+            const select = document.getElementById('beneficiaryAccountSelect');
+            const selectedOption = select.options[select.selectedIndex];
+            
+            if (!selectedOption.value) {
+                alert('Please select a beneficiary account');
+                return;
+            }
+            
+            // Add IFSC and bank from selected account
+            data.beneficiary_ifsc = selectedOption.dataset.ifsc;
+            data.beneficiary_bank = 'HDFC Bank';
+            
+            try {
+                const response = await fetch('/api/admin/beneficiaries', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const contentType = response.headers.get('content-type');
+                let result;
+                
+                if (contentType && contentType.includes('application/json')) {
+                    result = await response.json();
+                } else {
+                    const text = await response.text();
+                    console.error('Non-JSON response:', text);
+                    throw new Error('Server error. Check console and server logs.');
+                }
+                
+                if (response.ok) {
+                    alert(`Beneficiary added successfully!\n\nBeneficiary: ${data.beneficiary_name}\nAccount: ${data.beneficiary_account}\n\nUser can now transfer money to this beneficiary.`);
+                    closeModal();
+                    loadBeneficiaries();
+                } else {
+                    alert('Error: ' + (result.detail || JSON.stringify(result)));
+                }
+            } catch (error) {
+                alert('Error adding beneficiary: ' + error.message);
+                console.error('Error:', error);
+            }
+        });
+
+        async function deleteBeneficiary(id, name) {
+            if (!confirm(`Are you sure you want to delete beneficiary "${name}"?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/admin/beneficiaries/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    alert('Beneficiary deleted successfully');
+                    loadBeneficiaries();
+                } else {
+                    alert('Error deleting beneficiary');
+                }
+            } catch (error) {
+                alert('Error deleting beneficiary');
+            }
+        }
+
+        loadUsers();
+        loadBeneficiaries();
+    </script>
+</body>
+</html>

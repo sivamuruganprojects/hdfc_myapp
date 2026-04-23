@@ -1,0 +1,75 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Soft background glow -->
+    <radialGradient id="backgroundGlow" cx="50%" cy="50%" r="80%">
+      <stop offset="0%" style="stop-color:#FFF8F0;stop-opacity:0.9" />
+      <stop offset="30%" style="stop-color:#FFE8D6;stop-opacity:0.7" />
+      <stop offset="60%" style="stop-color:#FFD4B3;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#FFC299;stop-opacity:0.2" />
+    </radialGradient>
+    
+    <!-- Shield gradient -->
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9F47;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FF8C42;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E67E22;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- White sections gradient -->
+    <linearGradient id="whiteGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFF8F0;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Blur filter for glow -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background glow circle -->
+  <circle cx="24" cy="24" r="20" fill="url(#backgroundGlow)" filter="url(#glow)"/>
+  
+  <!-- Shield outline -->
+  <path d="M24 6 
+           C28.5 6, 32.5 7.5, 35 10
+           L35 26 
+           C35 34, 31 39, 24 42
+           C17 39, 13 34, 13 26
+           L13 10
+           C15.5 7.5, 19.5 6, 24 6 Z" 
+        fill="url(#shieldGradient)"/>
+  
+  <!-- Top-left white section -->
+  <path d="M24 6 
+           C28.5 6, 32.5 7.5, 35 10
+           L35 24
+           L24 24
+           L24 6 Z" 
+        fill="url(#whiteGradient)"/>
+  
+  <!-- Bottom-right white section -->
+  <path d="M24 24
+           L35 24
+           L35 26 
+           C35 34, 31 39, 24 42
+           L24 24 Z" 
+        fill="url(#whiteGradient)"/>
+  
+  <!-- Shield border -->
+  <path d="M24 6 
+           C28.5 6, 32.5 7.5, 35 10
+           L35 26 
+           C35 34, 31 39, 24 42
+           C17 39, 13 34, 13 26
+           L13 10
+           C15.5 7.5, 19.5 6, 24 6 Z" 
+        fill="none" 
+        stroke="#D35400" 
+        stroke-width="0.5" 
+        opacity="0.6"/>
+</svg>

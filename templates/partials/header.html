@@ -1,0 +1,439 @@
+<!--
+  SHARED HEADER PARTIAL - common-header.html
+  ==========================================
+  To include this in any page, use a JS fetch or server-side include.
+  Usage (JS):
+    fetch('/partials/header').then(r => r.text()).then(html => {
+      document.getElementById('hdfc-header').innerHTML = html;
+      initHeaderUserName();
+    });
+  Or just copy the block between CUT HERE markers into your page.
+
+  After including, call:  initHeaderUserName()
+  which reads localStorage('userName') and updates the avatar + profile dropdown.
+-->
+
+<!-- ===================== CUT HERE START ===================== -->
+<div class="bb-header--hdfc"><bb-sticky-header _nghost-ng-c3471577096="">
+    <nav _ngcontent-ng-c3471577096="" aria-label="Site Search and User Navigation"
+        class="bb-sticky--header fixed-top bb-layout__topbar shadow-none px-3">
+        <div _ngcontent-ng-c3471577096=""
+            class="bb-common-container container custom-container-layout d-flex align-items-center flex-wrap justify-content-between px-0 w-100">
+            <!-- Left: logo -->
+            <div _ngcontent-ng-c3471577096=""
+                class="d-flex align-items-center justify-content-between">
+                <button _ngcontent-ng-c3471577096="" aria-label="skip to content"
+                    class="bb-layout__skip-to-content"> Skip to Content </button>
+                <button _ngcontent-ng-c3471577096="" aria-label="Toggle sidebar"
+                    class="bb-layout__nav-expand-marker ps-0" aria-expanded="true">
+                    <span _ngcontent-ng-c3471577096="" class="bb-icon"></span>
+                </button>
+                <bb-header-logo _ngcontent-ng-c3471577096="" _nghost-ng-c2522109881="">
+                    <div _ngcontent-ng-c2522109881=""
+                        class="bb-header-logo d-flex align-items-center justify-content-between gap-3">
+                        <div _ngcontent-ng-c2522109881=""
+                            class="bb-layout__branding-area hdfc-text-logo">
+                            <a href="http://127.0.0.1:3000/dashboard">
+                                <img _ngcontent-ng-c2522109881="" bbadobecdn="" alt="HDFC Bank Logo"
+                                    src="http://127.0.0.1:3000/svg/hdfc-bank-logo.svg">
+                            </a>
+                        </div>
+                        <div _ngcontent-ng-c2522109881=""
+                            class="bb-layout__branding-area account-type-logo"></div>
+                    </div>
+                </bb-header-logo>
+            </div>
+
+            <!-- Center: search box -->
+            <bb-header-search _ngcontent-ng-c3471577096="" class="search-box ng-star-inserted">
+                <div class="global-search">
+                    <div ngbdropdown="" display="static"
+                        class="custom-accounts-dropdown global-search-dropdown dropdown">
+                        <div class="d-flex align-items-center">
+                            <div class="w-100 m-0">
+                                <bb-search-box-ui autocomplete="off" containerrole="group"
+                                    class="w-100 ng-untouched ng-pristine ng-valid">
+                                    <div class="bb-search-box input-group bb-search-box--has-search bb-search-box-search bb-search-box-visible bb-search-box--md"
+                                        role="group" aria-label="">
+                                        <button bbbutton="" color="link"
+                                            data-id="bb_input_4_search-box_search-button"
+                                            data-role="bb-search-button" aria-label="Search"
+                                            class="btn-link btn-md btn ng-star-inserted"
+                                            type="button">
+                                            <bb-icon-ui name="search">
+                                                <em role="img"
+                                                    class="bb-icon bb-icon-search bb-icon--20"
+                                                    aria-hidden="true"></em>
+                                            </bb-icon-ui>
+                                        </button>
+                                        <input type="search" inputmode="search"
+                                            class="bb-search-box__simple-input form-control form-control-md ng-untouched ng-pristine ng-valid ng-star-inserted"
+                                            placeholder="Book Deposit / Download Form 16 / etc."
+                                            autocomplete="off" id="bb_input_4"
+                                            aria-label="Book Deposit / Download Form 16 / etc."
+                                            role="searchbox" aria-disabled="false" maxlength="140"
+                                            data-role="search-input">
+                                    </div>
+                                </bb-search-box-ui>
+                            </div>
+                            <div ngbdropdownmenu=""
+                                class="dropdown-content p-0 border-0 mt-2 dropdown-menu"
+                                data-bs-popper="static">
+                                <div class="custom-accounts-list overflow-auto m-0 ps-0">
+                                    <ul class="mb-0 px-2 py-3 ng-star-inserted">
+                                        <div
+                                            class="hdfc-account-data m-0 ps-2 pb-2 pt-1 ng-star-inserted">
+                                            <span
+                                                class="hdfc-account-text m-0 bb-support bb-support--subheader">
+                                                Try searching for </span>
+                                        </div>
+                                        <li role="option" class="global-search py-2 ng-star-inserted"
+                                            tabindex="1">
+                                            <div class="d-block ng-star-inserted">
+                                                <div
+                                                    class="bb-text-default bb-text-semi-bold bb-global-search--text">
+                                                    Add payee</div>
+                                                <div class="bb-subtitle bb-info-fonts">in Money
+                                                    Transfer</div>
+                                            </div>
+                                        </li>
+                                        <li role="option" class="global-search py-2 ng-star-inserted"
+                                            tabindex="2">
+                                            <div class="d-block ng-star-inserted">
+                                                <div
+                                                    class="bb-text-default bb-text-semi-bold bb-global-search--text">
+                                                    View/Download Statement</div>
+                                                <div class="bb-subtitle bb-info-fonts">in Accounts
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li role="option" class="global-search py-2 ng-star-inserted"
+                                            tabindex="3">
+                                            <div class="d-block ng-star-inserted">
+                                                <div
+                                                    class="bb-text-default bb-text-semi-bold bb-global-search--text">
+                                                    Open Fixed Deposit</div>
+                                                <div class="bb-subtitle bb-info-fonts">in FD</div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </bb-header-search>
+
+            <!-- Right: services, notifications, user menu -->
+            <bb-header-additional _ngcontent-ng-c3471577096="" _nghost-ng-c1839587149="">
+                <div _ngcontent-ng-c1839587149=""
+                    class="d-flex align-items-center justify-content-between gap-3 right-toolbar">
+
+                    <!-- Services & Support -->
+                    <div _ngcontent-ng-c1839587149="" tabindex="0" role="link"
+                        aria-label="Services &amp; Support"
+                        class="d-flex align-items-center justify-content-between pointer-cursor service-support-container">
+                        <span _ngcontent-ng-c1839587149="" bbbackgroundimage="services"
+                            imagetype="mask" class="service-icon me-md-2"
+                            style="background-color: transparent;height: 20px;width: 20px; background-image:url('http://127.0.0.1:3000/svg/services.svg');"></span>
+                        <span _ngcontent-ng-c1839587149=""
+                            class="bb-header--text bb-subtitle ng-star-inserted">Services &amp;
+                            Support</span>
+                    </div>
+
+                    <div _ngcontent-ng-c1839587149="" class="vr align-self-center ng-star-inserted">
+                    </div>
+
+                    <!-- Notifications -->
+                    <div _ngcontent-ng-c1839587149="" class="bb-header-notification">
+                        <bb-user-notification _ngcontent-ng-c1839587149="">
+                            <div ngbdropdown="" placement="bottom-right" display="dynamic"
+                                class="notification-dropdown dropdown">
+                                <div ngbdropdownanchor="" tabindex="0" role="button"
+                                    aria-label="Notifications" aria-haspopup="true"
+                                    aria-controls="notification-dropdown-menu"
+                                    class="dropdown-toggle notification-icon-container"
+                                    aria-expanded="false">
+                                    <div bbbackgroundimage="notification-icon" imagetype="mask"
+                                        class="notification-icon notification-icon-opacity"
+                                        style="background-color: transparent;filter: brightness(0) invert(1); background-image: url('http://127.0.0.1:3000/svg/notification-icon.svg');">
+                                    </div>
+                                </div>
+                                <bb-badge-counter-ui color="danger"
+                                    class="notification-badge-counter"><span
+                                        class="bb-badge-counter"></span></bb-badge-counter-ui>
+                                <div ngbdropdownmenu="" id="notification-dropdown-menu"
+                                    class="dropdown-menu"></div>
+                            </div>
+                        </bb-user-notification>
+                    </div>
+
+                    <!-- Logout icon -->
+                    <div _ngcontent-ng-c1839587149="" tabindex="0" role="button" aria-label="Logout"
+                        class="logout-icon-container"
+                        onclick="window.location.href='http://127.0.0.1:3000/retail-app/logoutuser'">
+                        <div _ngcontent-ng-c1839587149="" bbbackgroundimage="logout-white"
+                            imagetype="mask" class="logout-icon"
+                            style="background-color: transparent; background-image: url('http://127.0.0.1:3000/svg/logout-white.svg');">
+                        </div>
+                    </div>
+
+                    <!-- User context / profile dropdown -->
+                    <bb-user-context-menu-container _ngcontent-ng-c1839587149=""
+                        _nghost-ng-c2773839558="">
+                        <div _ngcontent-ng-c2773839558="" ngbdropdown="" placement="bottom-right"
+                            display="dynamic" class="profile-dropdown dropdown">
+                            <div _ngcontent-ng-c2773839558="" ngbdropdownanchor="" tabindex="0"
+                                role="button" aria-label="User Profile Actions"
+                                aria-haspopup="true" aria-controls="user-context-menu-dropdown"
+                                class="dropdown-toggle" aria-expanded="false"
+                                onclick="this.closest('.profile-dropdown').classList.toggle('show'); this.setAttribute('aria-expanded', this.closest('.profile-dropdown').classList.contains('show'));">
+                                <div _ngcontent-ng-c2773839558="" data-role="context-navigation"
+                                    class="user-context-menu-info">
+                                    <button _ngcontent-ng-c2773839558="" tabindex="-1"
+                                        class="bb-layout__nav-expand-marker d-block hamburg-icon ng-star-inserted">
+                                        <span _ngcontent-ng-c2773839558=""
+                                            bbbackgroundimage="context-icon" imagetype="mask"
+                                            class="context-icon ms-n2"
+                                            style="background-color: transparent;width: 20px;height: 20px; background-image: url('http://127.0.0.1:3000/svg/context-icon.svg');"></span>
+                                    </button>
+                                    <bb-avatar-ui _ngcontent-ng-c2773839558=""
+                                        class="user-context-menu-info__avatar ue-block"
+                                        style="margin-left: -0.938rem; padding-top: 0px;">
+                                        <div class="bb-avatar">
+                                            <span data-role="avatar-initials" role="presentation"
+                                                id="header-avatar-initials"
+                                                class="bb-avatar__initials ng-star-inserted">UN</span>
+                                        </div>
+                                    </bb-avatar-ui>
+                                </div>
+                            </div>
+
+                            <!-- Dropdown menu -->
+                            <div _ngcontent-ng-c2773839558="" ngbdropdownmenu=""
+                                id="user-context-menu-dropdown" class="dropdown-menu">
+                                <div _ngcontent-ng-c2773839558="" class="profile-info ps-2 pt-2">
+                                    <h3 _ngcontent-ng-c2773839558=""
+                                        class="bb-white-fonts bb-text-medium-bold bb-heading-3 text-capitalize">
+                                        <div class="bb-ellipsis bb-ellipsis--line-clamp"
+                                            style="-webkit-line-clamp: 1;" id="header-user-fullname">
+                                        </div>
+                                    </h3>
+                                </div>
+                                <hr _ngcontent-ng-c2773839558=""
+                                    class="hr-user-context mt-2 mb-2 ng-star-inserted">
+                                <div _ngcontent-ng-c2773839558="" role="menu">
+                                    <!-- My Profile -->
+                                    <button _ngcontent-ng-c2773839558="" role="menuitem"
+                                        data-role="myprofile"
+                                        onclick="window.location.href='/retail-app/user-profile/personal'"
+                                        class="dropdown-item bb-layout__horizontal-nav-submenu-link py-2 px-0"
+                                        tabindex="0">
+                                        <bb-list-item _ngcontent-ng-c2773839558=""
+                                            listitemtext="My Profile" class="pe-2"
+                                            _nghost-ng-c2663495611="">
+                                            <div _ngcontent-ng-c2663495611=""
+                                                class="bb-list-item d-flex align-items-center flex-wrap justify-content-between">
+                                                <div _ngcontent-ng-c2663495611=""
+                                                    class="text-start d-flex align-items-center">
+                                                    <div _ngcontent-ng-c2663495611=""
+                                                        class="left me-2 icon-div ng-star-inserted">
+                                                        <img _ngcontent-ng-c2663495611=""
+                                                            bbadobecdn="" class="bb-list-icon"
+                                                            alt="My Profile"
+                                                            src="http://127.0.0.1:3000/svg/my-profile.svg">
+                                                    </div>
+                                                    <div _ngcontent-ng-c2663495611=""
+                                                        aria-hidden="true"
+                                                        class="bb-white-fonts bb-text-default"> My
+                                                        Profile </div>
+                                                </div>
+                                            </div>
+                                        </bb-list-item>
+                                    </button>
+                                    <!-- Tax Services -->
+                                    <button _ngcontent-ng-c2773839558="" role="menuitem"
+                                        class="dropdown-item bb-layout__horizontal-nav-submenu-link py-2 px-0"
+                                        tabindex="0">
+                                        <bb-list-item _ngcontent-ng-c2773839558=""
+                                            listitemtext="Tax Services" class="pe-2"
+                                            _nghost-ng-c2663495611="">
+                                            <div _ngcontent-ng-c2663495611=""
+                                                class="bb-list-item d-flex align-items-center flex-wrap justify-content-between">
+                                                <div _ngcontent-ng-c2663495611=""
+                                                    class="text-start d-flex align-items-center">
+                                                    <div _ngcontent-ng-c2663495611=""
+                                                        class="left me-2 icon-div ng-star-inserted">
+                                                        <img _ngcontent-ng-c2663495611=""
+                                                            bbadobecdn="" class="bb-list-icon"
+                                                            alt="Tax Services"
+                                                            src="http://127.0.0.1:3000/svg/tax-services.svg">
+                                                    </div>
+                                                    <div _ngcontent-ng-c2663495611=""
+                                                        aria-hidden="true"
+                                                        class="bb-white-fonts bb-text-default"> Tax
+                                                        Services </div>
+                                                </div>
+                                            </div>
+                                        </bb-list-item>
+                                    </button>
+                                    <!-- Change Password -->
+                                    <button _ngcontent-ng-c2773839558="" role="menuitem"
+                                        class="dropdown-item bb-layout__horizontal-nav-submenu-link py-2 px-0 d-inline-block"
+                                        tabindex="0">
+                                        <bb-list-item _ngcontent-ng-c2773839558=""
+                                            listitemtext="Change Password" class="pe-2 d-block"
+                                            _nghost-ng-c2663495611="">
+                                            <div _ngcontent-ng-c2663495611=""
+                                                class="bb-list-item d-flex align-items-center flex-wrap justify-content-between">
+                                                <div _ngcontent-ng-c2663495611=""
+                                                    class="text-start d-flex align-items-center">
+                                                    <div _ngcontent-ng-c2663495611=""
+                                                        class="left me-2 icon-div ng-star-inserted">
+                                                        <img _ngcontent-ng-c2663495611=""
+                                                            bbadobecdn="" class="bb-list-icon"
+                                                            alt="Change Password"
+                                                            src="http://127.0.0.1:3000/svg/change-password.svg">
+                                                    </div>
+                                                    <div _ngcontent-ng-c2663495611=""
+                                                        aria-hidden="true"
+                                                        class="bb-white-fonts bb-text-default">
+                                                        Change Password </div>
+                                                </div>
+                                            </div>
+                                        </bb-list-item>
+                                    </button>
+                                    <!-- Logout -->
+                                    <a _ngcontent-ng-c2773839558="" role="menuitem"
+                                        href="http://127.0.0.1:3000/retail-app/logoutuser"
+                                        class="dropdown-item bb-layout__horizontal-nav-submenu-link py-2 px-0">
+                                        <bb-list-item _ngcontent-ng-c2773839558=""
+                                            listitemtext="Logout" class="pe-2"
+                                            _nghost-ng-c2663495611="">
+                                            <div _ngcontent-ng-c2663495611=""
+                                                class="bb-list-item d-flex align-items-center flex-wrap justify-content-between">
+                                                <div _ngcontent-ng-c2663495611=""
+                                                    class="text-start d-flex align-items-center">
+                                                    <div _ngcontent-ng-c2663495611=""
+                                                        class="left me-2 icon-div ng-star-inserted">
+                                                        <img _ngcontent-ng-c2663495611=""
+                                                            bbadobecdn="" class="bb-list-icon"
+                                                            alt="Logout"
+                                                            src="http://127.0.0.1:3000/svg/logout (1).svg">
+                                                    </div>
+                                                    <div _ngcontent-ng-c2663495611=""
+                                                        aria-hidden="true"
+                                                        class="bb-white-fonts bb-text-default">
+                                                        Logout </div>
+                                                </div>
+                                            </div>
+                                        </bb-list-item>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </bb-user-context-menu-container>
+                </div>
+            </bb-header-additional>
+        </div>
+    </nav>
+</bb-sticky-header>
+
+<!-- Secondary nav bar -->
+<div class="bb-common-container container custom-container-layout">
+    <nav aria-label="Primary Site Navigation" class="position-relative bb-layout__topbar p-0"
+        style="margin-top: 3.5rem;">
+        <bb-mega-menu-nav-ui
+            class="w-100 ng-tns-c3748020862-0 ng-trigger ng-trigger-toggle ng-star-inserted"
+            style="opacity: 1; transform: translateY(0px);">
+            <ul class="bb-layout__horizontal-nav justify-content-between container custom-container-layout m-auto ps-md-3 ng-tns-c3748020862-0 ng-star-inserted">
+                <li class="bb-layout__horizontal-nav-item ms-0 ng-tns-c3748020862-0">
+                    <a tabindex="0" href="http://127.0.0.1:3000/dashboard"
+                        class="bb-layout__horizontal-nav-link ng-tns-c3748020862-0">
+                        <span class="bb-layout__horizontal-nav-item-description ng-tns-c3748020862-0">Home</span>
+                    </a>
+                </li>
+                <li class="bb-layout__horizontal-nav-item ng-tns-c3748020862-0">
+                    <a tabindex="0" href="http://127.0.0.1:3000/netbanking/accounts"
+                        class="bb-layout__horizontal-nav-link ng-tns-c3748020862-0">
+                        <span class="bb-layout__horizontal-nav-item-description ng-tns-c3748020862-0">Accounts</span>
+                    </a>
+                </li>
+                <li class="bb-layout__horizontal-nav-item ng-tns-c3748020862-0">
+                    <a tabindex="0"
+                        class="bb-layout__horizontal-nav-link ng-tns-c3748020862-0">
+                        <span class="bb-layout__horizontal-nav-item-description ng-tns-c3748020862-0">Send Money</span>
+                    </a>
+                </li>
+                <li class="bb-layout__horizontal-nav-item ng-tns-c3748020862-0">
+                    <a tabindex="0"
+                        class="bb-layout__horizontal-nav-link ng-tns-c3748020862-0">
+                        <span class="bb-layout__horizontal-nav-item-description ng-tns-c3748020862-0">Cards</span>
+                    </a>
+                </li>
+                <li class="bb-layout__horizontal-nav-item ng-tns-c3748020862-0">
+                    <a tabindex="0"
+                        class="bb-layout__horizontal-nav-link ng-tns-c3748020862-0">
+                        <span class="bb-layout__horizontal-nav-item-description ng-tns-c3748020862-0">FD/RD</span>
+                    </a>
+                </li>
+                <li class="bb-layout__horizontal-nav-item ng-tns-c3748020862-0 ng-star-inserted">
+                    <a tabindex="0"
+                        class="bb-layout__horizontal-nav-link ng-tns-c3748020862-0">
+                        <span class="bb-layout__horizontal-nav-item-description ng-tns-c3748020862-0">Bills &amp; Recharges</span>
+                    </a>
+                </li>
+                <li class="bb-layout__horizontal-nav-item ng-tns-c3748020862-0 ng-star-inserted">
+                    <a tabindex="0"
+                        class="bb-layout__horizontal-nav-link ng-tns-c3748020862-0">
+                        <span class="bb-layout__horizontal-nav-item-description ng-tns-c3748020862-0">Loans</span>
+                    </a>
+                </li>
+                <li class="bb-layout__horizontal-nav-item ng-tns-c3748020862-0">
+                    <a tabindex="0"
+                        class="bb-layout__horizontal-nav-link ng-tns-c3748020862-0">
+                        <span class="bb-layout__horizontal-nav-item-description ng-tns-c3748020862-0">Invest</span>
+                    </a>
+                </li>
+                <li class="bb-layout__horizontal-nav-item ng-tns-c3748020862-0">
+                    <a class="bb-layout__horizontal-nav-link ng-tns-c3748020862-0 ng-star-inserted">
+                        <span class="bb-layout__horizontal-nav-item-description ng-tns-c3748020862-0">Insure</span>
+                    </a>
+                </li>
+            </ul>
+        </bb-mega-menu-nav-ui>
+    </nav>
+</div>
+</div>
+<!-- ===================== CUT HERE END ===================== -->
+
+<script>
+/**
+ * initHeaderUserName()
+ * Call this after the header HTML is in the DOM.
+ * Reads localStorage for userName and updates the avatar initials + dropdown name.
+ */
+function initHeaderUserName() {
+    var userName = localStorage.getItem('userName') || '';
+    var initialsEl = document.getElementById('header-avatar-initials');
+    var fullnameEl = document.getElementById('header-user-fullname');
+    if (userName) {
+        var parts = userName.trim().split(' ');
+        var initials = parts.length >= 2
+            ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+            : userName.substring(0, 2).toUpperCase();
+        if (initialsEl) initialsEl.textContent = initials;
+        if (fullnameEl) fullnameEl.textContent = userName;
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        var dd = document.querySelector('.profile-dropdown');
+        if (dd && !dd.contains(e.target)) {
+            dd.classList.remove('show');
+            var toggle = dd.querySelector('.dropdown-toggle');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+    });
+}
+</script>

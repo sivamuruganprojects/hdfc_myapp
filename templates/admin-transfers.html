@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Transfers - HDFC Admin</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: rgba(255,255,255,0.2); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; text-decoration: none; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; margin-right: 10px; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-success { background: #2ecc71; color: white; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; color: #333; }
+        select, input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+        .info-box { background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px; color: #1976d2; }
+        .warning-box { background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 20px; color: #856404; border: 1px solid #ffc107; }
+        .account-info { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .account-info-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #dee2e6; }
+        .account-info-item:last-child { border-bottom: none; }
+        .balance { font-size: 24px; font-weight: bold; color: #2ecc71; }
+        .transfer-summary { background: #e8f5e9; padding: 20px; border-radius: 5px; margin: 20px 0; border: 2px solid #4caf50; }
+        .transfer-summary h3 { color: #2e7d32; margin-bottom: 15px; }
+        .summary-item { display: flex; justify-content: space-between; padding: 10px 0; font-size: 16px; }
+        .summary-item.total { border-top: 2px solid #4caf50; margin-top: 10px; padding-top: 15px; font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>💸 Money Transfers</h1>
+            <a href="/admin-dashboard" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="info-box">
+            <strong>ℹ️ How Transfers Work:</strong> Select a source account, then choose a beneficiary (only added beneficiaries can receive transfers). Enter the amount and a narration/note describing the purpose of transfer. The system will validate the balance and execute the transfer automatically.
+        </div>
+        
+        <div class="warning-box">
+            <strong>⚠️ Important:</strong> Transfers can only be made to beneficiaries that have been added for the user. Narration is mandatory - please provide a clear description of the transfer purpose (e.g., "Rent payment", "Gift", "Invoice payment").
+        </div>
+        
+        <div class="card">
+            <h2 style="margin-bottom: 20px;">Create New Transfer</h2>
+            
+            <form id="transferForm">
+                <!-- From Account -->
+                <div class="form-group">
+                    <label>From Account (Source) *</label>
+                    <select name="from_account" id="fromAccount" required onchange="loadFromAccountInfo()">
+                        <option value="">-- Select Source Account --</option>
+                    </select>
+                </div>
+                
+                <!-- From Account Info -->
+                <div id="fromAccountInfo" style="display: none;">
+                    <div class="account-info">
+                        <h4 style="margin-bottom: 10px;">Source Account Details</h4>
+                        <div class="account-info-item">
+                            <span>Account Holder:</span>
+                            <strong id="fromAccountHolder">-</strong>
+                        </div>
+                        <div class="account-info-item">
+                            <span>Account Type:</span>
+                            <strong id="fromAccountType">-</strong>
+                        </div>
+                        <div class="account-info-item">
+                            <span>Available Balance:</span>
+                            <span class="balance" id="fromAccountBalance">₹0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- To Account (Beneficiary) -->
+                <div class="form-group">
+                    <label>To Account (Beneficiary) *</label>
+                    <select name="to_account" id="toAccount" required onchange="loadToAccountInfo()">
+                        <option value="">-- First select source account --</option>
+                    </select>
+                    <small style="color: #666;">Only beneficiaries added for the selected user will be shown</small>
+                </div>
+                
+                <!-- To Account Info -->
+                <div id="toAccountInfo" style="display: none;">
+                    <div class="account-info">
+                        <h4 style="margin-bottom: 10px;">Beneficiary Account Details</h4>
+                        <div class="account-info-item">
+                            <span>Beneficiary Name:</span>
+                            <strong id="toAccountHolder">-</strong>
+                        </div>
+                        <div class="account-info-item">
+                            <span>Account Number:</span>
+                            <strong id="toAccountNumber">-</strong>
+                        </div>
+                        <div class="account-info-item">
+                            <span>IFSC Code:</span>
+                            <strong id="toAccountIFSC">-</strong>
+                        </div>
+                        <div class="account-info-item">
+                            <span>Nickname:</span>
+                            <strong id="toAccountNickname">-</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Amount -->
+                <div class="form-group">
+                    <label>Transfer Amount (₹) *</label>
+                    <input type="number" name="amount" id="amount" required min="1" step="0.01" placeholder="Enter amount" oninput="updateTransferSummary()">
+                </div>
+                
+                <!-- Narration -->
+                <div class="form-group">
+                    <label>Narration / Note *</label>
+                    <textarea name="narration" id="narration" rows="3" required placeholder="Enter purpose of transfer (e.g., Rent payment, Gift, Business payment, Utility bill)" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; resize: vertical;"></textarea>
+                    <small style="color: #666;">This note will appear in both sender's and receiver's transaction history (Required)</small>
+                </div>
+                
+                <!-- Transfer Summary -->
+                <div id="transferSummary" style="display: none;">
+                    <div class="transfer-summary">
+                        <h3>Transfer Summary</h3>
+                        <div class="summary-item">
+                            <span>Transfer Amount:</span>
+                            <strong id="summaryAmount">₹0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>From:</span>
+                            <strong id="summaryFrom">-</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>To:</span>
+                            <strong id="summaryTo">-</strong>
+                        </div>
+                        <div class="summary-item" id="summaryNarrationRow" style="display: none;">
+                            <span>Narration:</span>
+                            <strong id="summaryNarration" style="color: #666; font-style: italic;">-</strong>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Remaining Balance:</span>
+                            <strong id="summaryRemaining" style="color: #2e7d32;">₹0</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="font-size: 16px; padding: 12px 30px;">💸 Execute Transfer</button>
+                <button type="button" class="btn" onclick="resetForm()">Clear Form</button>
+            </form>
+        </div>
+        
+        <!-- Recent Transfers -->
+        <div class="card">
+            <h3 style="margin-bottom: 15px;">Recent Transfers</h3>
+            <div id="recentTransfers">Loading recent transfers...</div>
+        </div>
+    </div>
+
+    <script>
+        if (!localStorage.getItem('adminToken')) window.location.href = '/admin-login';
+
+        let allAccounts = [];
+        let allBeneficiaries = [];
+        let selectedFromAccount = null;
+        let selectedBeneficiary = null;
+
+        async function loadAccounts() {
+            try {
+                const response = await fetch('/api/admin/accounts');
+                allAccounts = await response.json();
+                
+                const fromSelect = document.getElementById('fromAccount');
+                
+                allAccounts.forEach(account => {
+                    const option = document.createElement('option');
+                    option.value = account.account_number;
+                    option.textContent = `${account.customer_name || account.customer_id} - ${account.account_number} (₹${parseFloat(account.balance).toLocaleString('en-IN')})`;
+                    option.dataset.customerId = account.customer_id;
+                    option.dataset.customerName = account.customer_name || account.customer_id;
+                    option.dataset.accountType = account.account_type;
+                    option.dataset.balance = account.balance;
+                    fromSelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading accounts:', error);
+            }
+        }
+
+        async function loadBeneficiaries() {
+            try {
+                const response = await fetch('/api/admin/beneficiaries');
+                allBeneficiaries = await response.json();
+            } catch (error) {
+                console.error('Error loading beneficiaries:', error);
+            }
+        }
+
+        function loadFromAccountInfo() {
+            const select = document.getElementById('fromAccount');
+            const selectedOption = select.options[select.selectedIndex];
+            
+            if (!selectedOption.value) {
+                document.getElementById('fromAccountInfo').style.display = 'none';
+                document.getElementById('toAccount').innerHTML = '<option value="">-- First select source account --</option>';
+                document.getElementById('toAccountInfo').style.display = 'none';
+                return;
+            }
+            
+            selectedFromAccount = allAccounts.find(a => a.account_number === selectedOption.value);
+            
+            // Update from account info
+            document.getElementById('fromAccountHolder').textContent = selectedOption.dataset.customerName;
+            document.getElementById('fromAccountType').textContent = selectedOption.dataset.accountType;
+            document.getElementById('fromAccountBalance').textContent = '₹' + parseFloat(selectedOption.dataset.balance).toLocaleString('en-IN', {minimumFractionDigits: 2});
+            document.getElementById('fromAccountInfo').style.display = 'block';
+            
+            // Load beneficiaries for this user
+            loadBeneficiariesForUser(selectedOption.dataset.customerId);
+            
+            updateTransferSummary();
+        }
+
+        function loadBeneficiariesForUser(customerId) {
+            const toSelect = document.getElementById('toAccount');
+            toSelect.innerHTML = '<option value="">-- Select Beneficiary --</option>';
+            
+            const userBeneficiaries = allBeneficiaries.filter(b => b.customer_id === customerId && b.status === 'ACTIVE');
+            
+            if (userBeneficiaries.length === 0) {
+                toSelect.innerHTML = '<option value="">No beneficiaries found. Add beneficiaries first.</option>';
+                return;
+            }
+            
+            userBeneficiaries.forEach(ben => {
+                const option = document.createElement('option');
+                option.value = ben.beneficiary_account;
+                option.textContent = `${ben.beneficiary_name} - ${ben.beneficiary_account}${ben.nickname ? ' (' + ben.nickname + ')' : ''}`;
+                option.dataset.name = ben.beneficiary_name;
+                option.dataset.ifsc = ben.beneficiary_ifsc;
+                option.dataset.nickname = ben.nickname || '-';
+                toSelect.appendChild(option);
+            });
+        }
+
+        function loadToAccountInfo() {
+            const select = document.getElementById('toAccount');
+            const selectedOption = select.options[select.selectedIndex];
+            
+            if (!selectedOption.value) {
+                document.getElementById('toAccountInfo').style.display = 'none';
+                return;
+            }
+            
+            selectedBeneficiary = allBeneficiaries.find(b => b.beneficiary_account === selectedOption.value);
+            
+            // Update to account info
+            document.getElementById('toAccountHolder').textContent = selectedOption.dataset.name;
+            document.getElementById('toAccountNumber').textContent = selectedOption.value;
+            document.getElementById('toAccountIFSC').textContent = selectedOption.dataset.ifsc;
+            document.getElementById('toAccountNickname').textContent = selectedOption.dataset.nickname;
+            document.getElementById('toAccountInfo').style.display = 'block';
+            
+            updateTransferSummary();
+        }
+
+        function updateTransferSummary() {
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const fromSelect = document.getElementById('fromAccount');
+            const toSelect = document.getElementById('toAccount');
+            const narration = document.getElementById('narration').value.trim();
+            
+            if (!fromSelect.value || !toSelect.value || amount <= 0) {
+                document.getElementById('transferSummary').style.display = 'none';
+                return;
+            }
+            
+            const fromOption = fromSelect.options[fromSelect.selectedIndex];
+            const toOption = toSelect.options[toSelect.selectedIndex];
+            const balance = parseFloat(fromOption.dataset.balance);
+            const remaining = balance - amount;
+            
+            document.getElementById('summaryAmount').textContent = '₹' + amount.toLocaleString('en-IN', {minimumFractionDigits: 2});
+            document.getElementById('summaryFrom').textContent = fromOption.dataset.customerName + ' - ' + fromSelect.value;
+            document.getElementById('summaryTo').textContent = toOption.dataset.name + ' - ' + toSelect.value;
+            document.getElementById('summaryRemaining').textContent = '₹' + remaining.toLocaleString('en-IN', {minimumFractionDigits: 2});
+            
+            // Show/hide narration in summary
+            if (narration) {
+                document.getElementById('summaryNarration').textContent = narration;
+                document.getElementById('summaryNarrationRow').style.display = 'flex';
+            } else {
+                document.getElementById('summaryNarrationRow').style.display = 'none';
+            }
+            
+            const remainingElement = document.getElementById('summaryRemaining');
+            if (remaining < 0) {
+                remainingElement.style.color = '#c62828';
+            } else {
+                remainingElement.style.color = '#2e7d32';
+            }
+            
+            document.getElementById('transferSummary').style.display = 'block';
+        }
+
+        document.getElementById('transferForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Validate narration
+            const narration = data.narration.trim();
+            if (!narration) {
+                alert('Please enter a narration/note for this transfer.');
+                document.getElementById('narration').focus();
+                return;
+            }
+            
+            // Validate amount
+            const amount = parseFloat(data.amount);
+            const balance = parseFloat(document.getElementById('fromAccount').selectedOptions[0].dataset.balance);
+            
+            if (amount <= 0) {
+                alert('Please enter a valid amount greater than 0');
+                return;
+            }
+            
+            if (amount > balance) {
+                alert(`Insufficient balance!\n\nAvailable: ₹${balance.toLocaleString('en-IN')}\nRequested: ₹${amount.toLocaleString('en-IN')}`);
+                return;
+            }
+            
+            if (!confirm(`Confirm Transfer?\n\nAmount: ₹${amount.toLocaleString('en-IN')}\nFrom: ${data.from_account}\nTo: ${data.to_account}\nNarration: ${narration}\n\nThis action cannot be undone.`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/admin/transfer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    alert(`✅ Transfer Successful!\n\nReference ID: ${result.reference_id}\nAmount: ₹${amount.toLocaleString('en-IN')}\nNarration: ${narration}\n\nNew Balances:\nFrom Account: ₹${result.from_balance.toLocaleString('en-IN')}\nTo Account: ₹${result.to_balance.toLocaleString('en-IN')}`);
+                    resetForm();
+                    loadAccounts();
+                    loadRecentTransfers();
+                } else {
+                    alert('❌ Transfer Failed\n\n' + (result.detail || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('❌ Transfer Failed\n\n' + error.message);
+                console.error('Error:', error);
+            }
+        });
+
+        function resetForm() {
+            document.getElementById('transferForm').reset();
+            document.getElementById('fromAccountInfo').style.display = 'none';
+            document.getElementById('toAccountInfo').style.display = 'none';
+            document.getElementById('transferSummary').style.display = 'none';
+            document.getElementById('toAccount').innerHTML = '<option value="">-- First select source account --</option>';
+        }
+
+        // Add event listener for narration field
+        document.getElementById('narration').addEventListener('input', updateTransferSummary);
+
+        async function loadRecentTransfers() {
+            try {
+                const response = await fetch('/api/admin/transactions?limit=20');
+                const transactions = await response.json();
+                
+                // Group transfers by reference ID to show only debit transactions
+                const transfers = transactions.filter(t => t.to_account && t.transaction_type === 'debit');
+                
+                if (transfers.length === 0) {
+                    document.getElementById('recentTransfers').innerHTML = '<p style="color: #666;">No transfers yet. Create your first transfer above!</p>';
+                    return;
+                }
+                
+                let html = '<table style="width: 100%; border-collapse: collapse;"><thead><tr>';
+                html += '<th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">Date</th>';
+                html += '<th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">From Account</th>';
+                html += '<th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">To Account</th>';
+                html += '<th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">Amount</th>';
+                html += '<th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">Reference</th>';
+                html += '<th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">Status</th>';
+                html += '</tr></thead><tbody>';
+                
+                transfers.forEach(txn => {
+                    const date = new Date(txn.transaction_date).toLocaleString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    
+                    const amount = txn.debit_amount;
+                    
+                    html += `<tr>
+                        <td style="padding: 10px; border-bottom: 1px solid #ddd;">${date}</td>
+                        <td style="padding: 10px; border-bottom: 1px solid #ddd;"><small>${txn.account_number}</small></td>
+                        <td style="padding: 10px; border-bottom: 1px solid #ddd;"><small>${txn.to_account || '-'}</small></td>
+                        <td style="padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold; color: #2ecc71;">₹${parseFloat(amount).toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+                        <td style="padding: 10px; border-bottom: 1px solid #ddd;"><small>${txn.reference_id}</small></td>
+                        <td style="padding: 10px; border-bottom: 1px solid #ddd;"><span style="color: ${txn.status === 'SUCCESS' ? '#2ecc71' : '#e74c3c'}">${txn.status}</span></td>
+                    </tr>`;
+                });
+                
+                html += '</tbody></table>';
+                html += '<p style="margin-top: 10px; color: #666; font-size: 12px;"><em>Note: Each transfer creates 2 transactions (debit + credit). This table shows only the debit side for clarity.</em></p>';
+                document.getElementById('recentTransfers').innerHTML = html;
+            } catch (error) {
+                document.getElementById('recentTransfers').innerHTML = '<p style="color: #e74c3c;">Error loading recent transfers</p>';
+            }
+        }
+
+        // Load data on page load
+        loadAccounts();
+        loadBeneficiaries();
+        loadRecentTransfers();
+    </script>
+</body>
+</html>

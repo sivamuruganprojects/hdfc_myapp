@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Session Storage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 300px;
+        }
+        .result {
+            background: #f0f0f0;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Session Storage Debug Tool</h1>
+    
+    <div class="section">
+        <h2>1. Set Customer ID</h2>
+        <input type="text" id="setInput" placeholder="Enter customer ID" value="TEST12345">
+        <button onclick="setCustomerId()">Set in SessionStorage</button>
+        <div id="setResult" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h2>2. Get Customer ID</h2>
+        <button onclick="getCustomerId()">Get from SessionStorage</button>
+        <div id="getResult" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h2>3. Test Username Field</h2>
+        <label>Username Field:</label>
+        <input type="text" id="username" placeholder="This simulates the login2 username field">
+        <br>
+        <button onclick="populateField()">Populate from SessionStorage</button>
+        <div id="fieldResult" class="result"></div>
+    </div>
+    
+    <div class="section">
+        <h2>4. Navigation Test</h2>
+        <button onclick="goToLogin()">Go to Login Page</button>
+        <button onclick="goToLogin2()">Go to Login2 Page</button>
+        <br><br>
+        <button onclick="setAndGoToLogin2()" style="background: #1c3fca; color: white;">
+            Set Customer ID & Go to Login2
+        </button>
+    </div>
+    
+    <div class="section">
+        <h2>5. Clear Session</h2>
+        <button onclick="clearSession()">Clear SessionStorage</button>
+        <div id="clearResult" class="result"></div>
+    </div>
+
+    <script>
+        function setCustomerId() {
+            const value = document.getElementById('setInput').value;
+            sessionStorage.setItem('customerId', value);
+            document.getElementById('setResult').innerHTML = 
+                '<span class="success">✓ Stored: ' + value + '</span>';
+            console.log('Set customerId:', value);
+        }
+
+        function getCustomerId() {
+            const value = sessionStorage.getItem('customerId');
+            document.getElementById('getResult').innerHTML = 
+                value ? '<span class="success">✓ Retrieved: ' + value + '</span>' 
+                      : '<span class="error">✗ Not found</span>';
+            console.log('Get customerId:', value);
+        }
+
+        function populateField() {
+            const customerId = sessionStorage.getItem('customerId');
+            const field = document.getElementById('username');
+            
+            if (customerId && field) {
+                field.value = customerId;
+                field.disabled = true;
+                document.getElementById('fieldResult').innerHTML = 
+                    '<span class="success">✓ Field populated with: ' + customerId + '</span>';
+            } else {
+                document.getElementById('fieldResult').innerHTML = 
+                    '<span class="error">✗ Failed: ' + 
+                    (!customerId ? 'No customerId in session' : 'Field not found') + '</span>';
+            }
+        }
+
+        function goToLogin() {
+            window.location.href = 'http://127.0.0.1:8000/login';
+        }
+
+        function goToLogin2() {
+            window.location.href = 'http://127.0.0.1:8000/login2';
+        }
+
+        function setAndGoToLogin2() {
+            const value = document.getElementById('setInput').value;
+            sessionStorage.setItem('customerId', value);
+            console.log('Set customerId:', value);
+            console.log('Verify stored:', sessionStorage.getItem('customerId'));
+            
+            // Small delay to ensure storage is saved
+            setTimeout(function() {
+                window.location.href = 'http://127.0.0.1:8000/login2';
+            }, 100);
+        }
+
+        function clearSession() {
+            sessionStorage.removeItem('customerId');
+            document.getElementById('clearResult').innerHTML = 
+                '<span class="success">✓ Cleared</span>';
+            console.log('Cleared customerId');
+        }
+
+        // Auto-check on load
+        window.onload = function() {
+            getCustomerId();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+═══════════════════════════════════════════════════════════════
+  🏦 BANKING TRANSACTIONS SYSTEM - DOCKER COMMANDS
+═══════════════════════════════════════════════════════════════
+
+⚠️  IMPORTANT: You're using Docker! All commands run inside containers.
+
+📦 SETUP DATABASE (ONE COMMAND)
+───────────────────────────────────────────────────────────────
+docker exec hdfc_backend python setup_database.py
+
+✓ Drops old tables
+✓ Creates proper schema (NO balance column)
+✓ Seeds 29 realistic transactions
+✓ Opening balance: ₹25,000
+
+
+✅ VERIFY DATABASE
+───────────────────────────────────────────────────────────────
+docker exec hdfc_backend python verify_database.py
+
+✓ Checks schema is correct
+✓ Verifies no negative amounts
+✓ Shows accounting summary
+✓ Displays closing balance
+
+
+🚀 START/RESTART CONTAINERS
+───────────────────────────────────────────────────────────────
+# Start all containers
+docker-compose up -d
+
+# Restart backend only
+docker restart hdfc_backend
+
+# Stop all containers
+docker-compose down
+
+
+🌐 TEST IN BROWSER
+───────────────────────────────────────────────────────────────
+http://localhost:8000/statement
+
+✓ View transactions
+✓ Test search
+✓ Test filters (All/Credit/Debit)
+
+
+🔄 RESET DATABASE (IF NEEDED)
+───────────────────────────────────────────────────────────────
+docker exec hdfc_backend python setup_database.py
+
+(Same command - it drops and recreates everything)
+
+
+📊 CHECK DATABASE DIRECTLY
+───────────────────────────────────────────────────────────────
+# Count transactions
+docker exec hdfc_db psql -U postgres -d hdfc_banking -c "SELECT COUNT(*) FROM transactions;"
+
+# Check totals
+docker exec hdfc_db psql -U postgres -d hdfc_banking -c "SELECT SUM(credit_amount) as credits, SUM(debit_amount) as debits, SUM(credit_amount) - SUM(debit_amount) as balance FROM transactions;"
+
+# View latest 5 transactions
+docker exec hdfc_db psql -U postgres -d hdfc_banking -c "SELECT * FROM transactions ORDER BY transaction_date DESC LIMIT 5;"
+
+
+🧪 TEST QUERIES
+───────────────────────────────────────────────────────────────
+# No negative amounts (should return 0 rows)
+docker exec hdfc_db psql -U postgres -d hdfc_banking -c "SELECT * FROM transactions WHERE debit_amount < 0 OR credit_amount < 0;"
+
+# Opening balance
+docker exec hdfc_db psql -U postgres -d hdfc_banking -c "SELECT * FROM transactions ORDER BY transaction_date ASC LIMIT 1;"
+
+
+📋 VIEW LOGS
+───────────────────────────────────────────────────────────────
+# Backend logs
+docker logs hdfc_backend
+
+# Follow logs (live)
+docker logs -f hdfc_backend
+
+# Database logs
+docker logs hdfc_db
+
+
+🔧 CONTAINER MANAGEMENT
+───────────────────────────────────────────────────────────────
+# List running containers
+docker ps
+
+# Enter backend container shell
+docker exec -it hdfc_backend sh
+
+# Enter database container
+docker exec -it hdfc_db psql -U postgres -d hdfc_banking
+
+
+📚 DOCUMENTATION
+───────────────────────────────────────────────────────────────
+HOW_TO_UPDATE_DATABASE.md       - Docker setup guide
+ACCOUNTING_LOGIC_GUIDE.md       - Complete accounting guide
+QUICK_START.md                  - Quick reference
+DATABASE_FIX_SUMMARY.md         - Detailed changes
+COMPLETE_OVERHAUL_SUMMARY.md    - Full overview
+
+
+🛠️ TROUBLESHOOTING
+───────────────────────────────────────────────────────────────
+Problem: Container not running
+Solution: docker-compose up -d
+
+Problem: Database connection failed
+Solution: docker restart hdfc_db && docker restart hdfc_backend
+
+Problem: Need fresh start
+Solution: docker-compose down -v && docker-compose up -d
+
+Problem: Port already in use
+Solution: docker-compose down && docker-compose up -d
+
+
+💡 KEY POINTS
+───────────────────────────────────────────────────────────────
+✓ All commands run inside Docker containers
+✓ Use "docker exec" to run Python scripts
+✓ NO balance column in database
+✓ Balance calculated dynamically
+✓ All amounts are positive
+✓ Debit = Money OUT
+✓ Credit = Money IN
+✓ Formula: Balance = Credits - Debits
+
+
+🎯 QUICK TEST (COPY & PASTE)
+───────────────────────────────────────────────────────────────
+docker exec hdfc_backend python setup_database.py
+docker exec hdfc_backend python verify_database.py
+
+
+🪟 WINDOWS USERS - EASIEST METHOD
+───────────────────────────────────────────────────────────────
+Double-click: backend\run_setup.bat
+
+Or run: backend\run_setup.bat
+
+
+═══════════════════════════════════════════════════════════════
+  ✅ Database Updated! Test at: http://localhost:8000/statement
+═══════════════════════════════════════════════════════════════

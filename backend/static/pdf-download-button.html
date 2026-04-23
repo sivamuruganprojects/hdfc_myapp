@@ -1,0 +1,235 @@
+<!-- 
+ADD THIS CODE TO YOUR accountstatement.html
+Place it near line 3040 where the existing Download button is
+-->
+
+<!-- PDF Download Button - HDFC Style -->
+<div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+    <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+        <!-- Download PDF Button -->
+        <button 
+            id="downloadPdfBtn" 
+            onclick="downloadStatementPDF()"
+            style="
+                background-color: #004c8c;
+                color: white;
+                border: none;
+                padding: 12px 24px;
+                border-radius: 4px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: all 0.3s;
+            "
+            onmouseover="this.style.backgroundColor='#003d73'"
+            onmouseout="this.style.backgroundColor='#004c8c'"
+        >
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+            </svg>
+            Download Statement PDF
+        </button>
+        
+        <!-- Optional: Date Range -->
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <label style="font-size: 13px; color: #555;">From:</label>
+            <input 
+                type="date" 
+                id="pdfStartDate" 
+                style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px;"
+            >
+            <label style="font-size: 13px; color: #555;">To:</label>
+            <input 
+                type="date" 
+                id="pdfEndDate" 
+                style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px;"
+            >
+        </div>
+    </div>
+</div>
+
+<script>
+/**
+ * Download HDFC-style PDF Statement
+ */
+async function downloadStatementPDF() {
+    const btn = document.getElementById('downloadPdfBtn');
+    const originalHTML = btn.innerHTML;
+    
+    // Show loading state
+    btn.disabled = true;
+    btn.innerHTML = `
+        <span style="
+            width: 14px;
+            height: 14px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            animation: spin 0.6s linear infinite;
+        "></span>
+        Generating PDF...
+    `;
+    
+    try {
+        // Get date range
+        const startDate = document.getElementById('pdfStartDate').value;
+        const endDate = document.getElementById('pdfEndDate').value;
+        
+        // Get account number from current page
+        const accountNumber = getCurrentAccountNumber();
+        
+        // Build URL with query parameters
+        let url = `/api/transactions/download-statement-pdf?account_number=${accountNumber}`;
+        
+        if (startDate) {
+            // Convert YYYY-MM-DD to DD/MM/YYYY
+            const [year, month, day] = startDate.split('-');
+            url += `&start_date=${day}/${month}/${year}`;
+        }
+        
+        if (endDate) {
+            const [year, month, day] = endDate.split('-');
+            url += `&end_date=${day}/${month}/${year}`;
+        }
+        
+        // Fetch PDF
+        const response = await fetch(url);
+        
+        if (!response.ok) {
+            throw new Error('Failed to generate PDF');
+        }
+        
+        // Get PDF blob
+        const blob = await response.blob();
+        
+        // Create download link
+        const downloadUrl = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = downloadUrl;
+        a.download = `Statement_${accountNumber}_${new Date().toISOString().split('T')[0]}.pdf`;
+        
+        // Trigger download
+        document.body.appendChild(a);
+        a.click();
+        
+        // Cleanup
+        window.URL.revokeObjectURL(downloadUrl);
+        document.body.removeChild(a);
+        
+        // Show success message
+        showNotification('PDF downloaded successfully!', 'success');
+        
+    } catch (error) {
+        console.error('Error downloading PDF:', error);
+        showNotification('Failed to download PDF. Please try again.', 'error');
+    } finally {
+        // Restore button
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+    }
+}
+
+/**
+ * Get current account number from page
+ * Adjust this function based on how your page stores the account number
+ */
+function getCurrentAccountNumber() {
+    // Option 1: From URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const accountFromUrl = urlParams.get('account');
+    if (accountFromUrl) return accountFromUrl;
+    
+    // Option 2: From page element
+    const accountElement = document.querySelector('[data-account-number]');
+    if (accountElement) return accountElement.dataset.accountNumber;
+    
+    // Option 3: From dropdown/select
+    const accountDropdown = document.querySelector('#accountSelect');
+    if (accountDropdown) return accountDropdown.value;
+    
+    // Default fallback
+    return '1234567890';
+}
+
+/**
+ * Show notification message
+ */
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        background: ${type === 'success' ? '#28a745' : '#dc3545'};
+        color: white;
+        border-radius: 4px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        z-index: 10000;
+        animation: slideIn 0.3s ease-out;
+    `;
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    // Remove after 3 seconds
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-out';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+/**
+ * Set default date range (last 3 months)
+ */
+window.addEventListener('DOMContentLoaded', function() {
+    const today = new Date();
+    const threeMonthsAgo = new Date();
+    threeMonthsAgo.setMonth(today.getMonth() - 3);
+    
+    const endDateInput = document.getElementById('pdfEndDate');
+    const startDateInput = document.getElementById('pdfStartDate');
+    
+    if (endDateInput) {
+        endDateInput.valueAsDate = today;
+    }
+    if (startDateInput) {
+        startDateInput.valueAsDate = threeMonthsAgo;
+    }
+});
+</script>
+
+<style>
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+</style>

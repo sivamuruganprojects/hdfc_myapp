@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Storage Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+        .success { border-color: green; background: #e8f5e9; }
+        .error { border-color: red; background: #ffebee; }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Browser Storage Test</h1>
+    <p>This page tests if sessionStorage is working in your browser.</p>
+
+    <div id="test1" class="test">
+        <h2>Test 1: Check if sessionStorage exists</h2>
+        <div id="result1" class="result">Testing...</div>
+    </div>
+
+    <div id="test2" class="test">
+        <h2>Test 2: Set and Get Value</h2>
+        <button onclick="testSetGet()">Run Test</button>
+        <div id="result2" class="result">Click button to test</div>
+    </div>
+
+    <div id="test3" class="test">
+        <h2>Test 3: Set Value and Navigate</h2>
+        <button onclick="testNavigate()">Set Value & Go to Login2</button>
+        <div id="result3" class="result">Click button to test</div>
+    </div>
+
+    <div id="test4" class="test">
+        <h2>Test 4: Check Current Storage</h2>
+        <button onclick="checkStorage()">Check Storage</button>
+        <div id="result4" class="result">Click button to check</div>
+    </div>
+
+    <script>
+        // Test 1: Check if sessionStorage exists
+        (function() {
+            const result = document.getElementById('result1');
+            const test = document.getElementById('test1');
+            
+            if (typeof(Storage) !== "undefined") {
+                result.innerHTML = "✅ SUCCESS: sessionStorage is supported";
+                test.className = "test success";
+            } else {
+                result.innerHTML = "❌ ERROR: sessionStorage is NOT supported";
+                test.className = "test error";
+            }
+        })();
+
+        // Test 2: Set and Get
+        function testSetGet() {
+            const result = document.getElementById('result2');
+            const test = document.getElementById('test2');
+            
+            try {
+                // Set value
+                sessionStorage.setItem('testKey', 'testValue123');
+                console.log('Set testKey = testValue123');
+                
+                // Get value
+                const value = sessionStorage.getItem('testKey');
+                console.log('Got testKey =', value);
+                
+                if (value === 'testValue123') {
+                    result.innerHTML = "✅ SUCCESS: Set and retrieved value correctly<br>Value: " + value;
+                    test.className = "test success";
+                } else {
+                    result.innerHTML = "❌ ERROR: Retrieved wrong value<br>Expected: testValue123<br>Got: " + value;
+                    test.className = "test error";
+                }
+            } catch (e) {
+                result.innerHTML = "❌ ERROR: " + e.message;
+                test.className = "test error";
+            }
+        }
+
+        // Test 3: Set and Navigate
+        function testNavigate() {
+            const result = document.getElementById('result3');
+            
+            try {
+                sessionStorage.setItem('customerId', 'TEST12345');
+                console.log('Set customerId = TEST12345');
+                
+                const verify = sessionStorage.getItem('customerId');
+                console.log('Verified customerId =', verify);
+                
+                result.innerHTML = "✅ Set customerId = TEST12345<br>Redirecting in 2 seconds...";
+                
+                setTimeout(function() {
+                    window.location.href = '/login2';
+                }, 2000);
+            } catch (e) {
+                result.innerHTML = "❌ ERROR: " + e.message;
+            }
+        }
+
+        // Test 4: Check current storage
+        function checkStorage() {
+            const result = document.getElementById('result4');
+            const test = document.getElementById('test4');
+            
+            try {
+                const customerId = sessionStorage.getItem('customerId');
+                const testKey = sessionStorage.getItem('testKey');
+                
+                let html = "<strong>Current sessionStorage contents:</strong><br>";
+                html += "customerId: " + (customerId || "(not set)") + "<br>";
+                html += "testKey: " + (testKey || "(not set)") + "<br>";
+                html += "<br><strong>All keys:</strong><br>";
+                
+                for (let i = 0; i < sessionStorage.length; i++) {
+                    const key = sessionStorage.key(i);
+                    const value = sessionStorage.getItem(key);
+                    html += key + " = " + value + "<br>";
+                }
+                
+                if (sessionStorage.length === 0) {
+                    html += "(empty)";
+                }
+                
+                result.innerHTML = html;
+                test.className = "test success";
+            } catch (e) {
+                result.innerHTML = "❌ ERROR: " + e.message;
+                test.className = "test error";
+            }
+        }
+
+        // Auto-check storage on load
+        window.onload = function() {
+            checkStorage();
+        };
+    </script>
+</body>
+</html>

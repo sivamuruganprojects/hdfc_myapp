@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Management - HDFC Admin</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: rgba(255,255,255,0.2); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; text-decoration: none; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; margin-right: 10px; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-success { background: #2ecc71; color: white; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; font-weight: 600; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
+        .modal-content { background: white; max-width: 500px; margin: 50px auto; padding: 30px; border-radius: 10px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 500; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .balance { color: #2ecc71; font-weight: bold; }
+        .filter-section { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>💳 Account Management</h1>
+            <a href="/admin-dashboard" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="filter-section">
+                <label>Filter by User:</label>
+                <select id="userFilter" onchange="loadAccounts()">
+                    <option value="">All Users</option>
+                </select>
+                <button class="btn btn-success" onclick="showCreateModal()">+ Create New Account</button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div id="accountsList">Loading accounts...</div>
+        </div>
+    </div>
+
+    <!-- Create Account Modal -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <h2>Create New Account</h2>
+            <form id="createForm">
+                <div class="form-group">
+                    <label>Select User *</label>
+                    <select name="customer_id" id="customerSelect" required>
+                        <option value="">-- Select User --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Account Type *</label>
+                    <select name="account_type" required>
+                        <option value="SAVINGS">Savings Account</option>
+                        <option value="CURRENT">Current Account</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Branch</label>
+                    <input type="text" name="branch" value="R.K.SALAI">
+                </div>
+                <div class="form-group">
+                    <label>IFSC Code</label>
+                    <input type="text" name="ifsc_code" value="HDFC0001097">
+                </div>
+                <p style="color: #2ecc71; margin: 10px 0;">
+                    ✓ Initial deposit of ₹25,000 will be added automatically
+                </p>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+                <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        if (!localStorage.getItem('adminToken')) window.location.href = '/admin-login';
+
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/admin/users');
+                const users = await response.json();
+                
+                // Populate user filter
+                const filterSelect = document.getElementById('userFilter');
+                const customerSelect = document.getElementById('customerSelect');
+                
+                users.forEach(user => {
+                    const option1 = document.createElement('option');
+                    option1.value = user.customer_id;
+                    option1.textContent = `${user.name} (${user.customer_id})`;
+                    filterSelect.appendChild(option1);
+                    
+                    const option2 = document.createElement('option');
+                    option2.value = user.customer_id;
+                    option2.textContent = `${user.name} (${user.customer_id})`;
+                    customerSelect.appendChild(option2);
+                });
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        async function loadAccounts() {
+            try {
+                const customerId = document.getElementById('userFilter').value;
+                const url = customerId ? `/api/admin/accounts?customer_id=${customerId}` : '/api/admin/accounts';
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    document.getElementById('accountsList').innerHTML = `
+                        <div style="padding: 20px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 5px;">
+                            <h3 style="color: #856404;">⚠️ Accounts Table Not Found</h3>
+                            <p style="color: #856404; margin: 10px 0;">The accounts table doesn't exist in your database yet.</p>
+                            <p style="color: #856404; margin: 10px 0;"><strong>To fix this, run:</strong></p>
+                            <pre style="background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto;">docker-compose exec backend python create_accounts_table.py</pre>
+                            <p style="color: #856404; margin: 10px 0;">Or if not using Docker:</p>
+                            <pre style="background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto;">cd backend
+python create_accounts_table.py</pre>
+                            <p style="color: #856404; margin: 10px 0;">Then restart your server.</p>
+                            <p style="color: #dc3545; margin: 10px 0;"><strong>Error details:</strong> ${error.detail}</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const accounts = await response.json();
+                
+                if (accounts.length === 0) {
+                    document.getElementById('accountsList').innerHTML = '<p>No accounts found. Create your first account!</p>';
+                    return;
+                }
+                
+                let html = '<table><thead><tr><th>Account Number</th><th>Customer</th><th>Type</th><th>Balance</th><th>Status</th><th>Branch</th><th>IFSC</th><th>Actions</th></tr></thead><tbody>';
+                
+                accounts.forEach(account => {
+                    html += `<tr>
+                        <td>${account.account_number}</td>
+                        <td>${account.customer_name || account.customer_id}</td>
+                        <td>${account.account_type}</td>
+                        <td class="balance">₹${parseFloat(account.balance).toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+                        <td>${account.status}</td>
+                        <td>${account.branch}</td>
+                        <td>${account.ifsc_code}</td>
+                        <td>
+                            <button class="btn btn-danger" onclick="deleteAccount('${account.account_number}')">Delete</button>
+                        </td>
+                    </tr>`;
+                });
+                
+                html += '</tbody></table>';
+                document.getElementById('accountsList').innerHTML = html;
+            } catch (error) {
+                document.getElementById('accountsList').innerHTML = `
+                    <div style="padding: 20px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px;">
+                        <h3 style="color: #721c24;">❌ Error Loading Accounts</h3>
+                        <p style="color: #721c24;">Error: ${error.message}</p>
+                        <p style="color: #721c24; margin-top: 10px;">Please check:</p>
+                        <ul style="color: #721c24;">
+                            <li>Server is running</li>
+                            <li>Accounts table exists (run create_accounts_table.py)</li>
+                            <li>Browser console for more details</li>
+                        </ul>
+                    </div>
+                `;
+                console.error('Error:', error);
+            }
+        }
+
+        function showCreateModal() {
+            document.getElementById('createModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('createModal').style.display = 'none';
+            document.getElementById('createForm').reset();
+        }
+
+        document.getElementById('createForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            try {
+                const response = await fetch('/api/admin/accounts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                // Check if response is JSON
+                const contentType = response.headers.get('content-type');
+                let result;
+                
+                if (contentType && contentType.includes('application/json')) {
+                    result = await response.json();
+                } else {
+                    const text = await response.text();
+                    console.error('Non-JSON response:', text);
+                    throw new Error('Server returned an error. Check console and server logs.');
+                }
+                
+                if (response.ok) {
+                    alert(`Account created successfully!\n\nAccount Number: ${result.account_number}\nInitial Balance: ₹${result.balance.toLocaleString('en-IN')}\n\nAn initial deposit transaction of ₹25,000 has been recorded.`);
+                    closeModal();
+                    loadAccounts();
+                } else {
+                    alert('Error: ' + (result.detail || JSON.stringify(result)));
+                    console.error('Create account error:', result);
+                }
+            } catch (error) {
+                alert('Error creating account: ' + error.message + '\n\nThe accounts table may not exist. Check server logs for details.');
+                console.error('Error:', error);
+            }
+        });
+
+        async function deleteAccount(accountNumber) {
+            if (!confirm(`Are you sure you want to delete account ${accountNumber}?\nThis will also delete all transactions for this account.`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/admin/accounts/${accountNumber}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    alert('Account deleted successfully');
+                    loadAccounts();
+                } else {
+                    alert('Error deleting account');
+                }
+            } catch (error) {
+                alert('Error deleting account');
+            }
+        }
+
+        // Load data on page load
+        loadUsers();
+        loadAccounts();
+    </script>
+</body>
+</html>

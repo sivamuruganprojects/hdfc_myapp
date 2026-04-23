@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History - HDFC Admin</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn { background: rgba(255,255,255,0.2); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; text-decoration: none; }
+        .container { max-width: 1400px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .filter-section { display: flex; gap: 15px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-section label { font-weight: 500; }
+        .filter-section select, .filter-section input { padding: 8px 12px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; margin-right: 10px; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-success { background: #2ecc71; color: white; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f8f9fa; font-weight: 600; position: sticky; top: 0; }
+        .credit { color: #2ecc71; font-weight: bold; }
+        .debit { color: #e74c3c; font-weight: bold; }
+        .balance { color: #3498db; font-weight: bold; }
+        .status-success { color: #2ecc71; }
+        .status-failed { color: #e74c3c; }
+        .status-pending { color: #f39c12; }
+        .info-box { background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px; color: #1976d2; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .stat-value { font-size: 24px; font-weight: bold; margin: 10px 0; }
+        .stat-label { color: #666; font-size: 14px; }
+        .table-container { max-height: 600px; overflow-y: auto; }
+        .no-data { text-align: center; padding: 40px; color: #666; }
+        .transaction-type { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+        .type-credit { background: #d4edda; color: #155724; }
+        .type-debit { background: #f8d7da; color: #721c24; }
+        .type-transfer { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>📊 Transaction History</h1>
+            <a href="/admin-dashboard" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="info-box">
+            <strong>ℹ️ Understanding Transactions:</strong> Each transfer creates TWO transactions - a debit (money leaving) and a credit (money entering). Both share the same reference ID. This is standard double-entry bookkeeping used in banking to maintain accurate records.
+        </div>
+        
+        <!-- Statistics -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-label">Total Transactions</div>
+                <div class="stat-value" id="totalTransactions">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Credits</div>
+                <div class="stat-value credit" id="totalCredits">₹0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Debits</div>
+                <div class="stat-value debit" id="totalDebits">₹0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Net Flow</div>
+                <div class="stat-value balance" id="netFlow">₹0</div>
+            </div>
+        </div>
+        
+        <!-- Filters -->
+        <div class="card">
+            <div class="filter-section">
+                <label>Filter by Account:</label>
+                <select id="accountFilter" onchange="loadTransactions()">
+                    <option value="">All Accounts</option>
+                </select>
+                
+                <label>Transaction Type:</label>
+                <select id="typeFilter" onchange="loadTransactions()">
+                    <option value="">All Types</option>
+                    <option value="credit">Credit</option>
+                    <option value="debit">Debit</option>
+                </select>
+                
+                <label>Limit:</label>
+                <select id="limitFilter" onchange="loadTransactions()">
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                    <option value="500">500</option>
+                    <option value="1000">All</option>
+                </select>
+                
+                <button class="btn btn-success" onclick="loadTransactions()">🔄 Refresh</button>
+            </div>
+        </div>
+        
+        <!-- Transactions Table -->
+        <div class="card">
+            <h3 style="margin-bottom: 15px;">Transaction List</h3>
+            <div class="table-container">
+                <div id="transactionsList">Loading transactions...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (!localStorage.getItem('adminToken')) window.location.href = '/admin-login';
+
+        let allAccounts = [];
+
+        async function loadAccounts() {
+            try {
+                const response = await fetch('/api/admin/accounts');
+                allAccounts = await response.json();
+                
+                const filterSelect = document.getElementById('accountFilter');
+                
+                allAccounts.forEach(account => {
+                    const option = document.createElement('option');
+                    option.value = account.account_number;
+                    option.textContent = `${account.customer_name || account.customer_id} - ${account.account_number}`;
+                    filterSelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading accounts:', error);
+            }
+        }
+
+        async function loadTransactions() {
+            try {
+                const accountNumber = document.getElementById('accountFilter').value;
+                const limit = document.getElementById('limitFilter').value;
+                
+                let url = `/api/admin/transactions?limit=${limit}`;
+                if (accountNumber) {
+                    url += `&account_number=${accountNumber}`;
+                }
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    document.getElementById('transactionsList').innerHTML = `
+                        <div style="padding: 20px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 5px;">
+                            <h3 style="color: #856404;">⚠️ Error Loading Transactions</h3>
+                            <p style="color: #856404; margin: 10px 0;">${error.detail || 'Unable to load transactions'}</p>
+                            <p style="color: #856404; margin: 10px 0;">Make sure the database tables are created.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const transactions = await response.json();
+                
+                if (transactions.length === 0) {
+                    document.getElementById('transactionsList').innerHTML = '<div class="no-data">No transactions found. Create some accounts and transfers to see transactions here.</div>';
+                    updateStats(transactions);
+                    return;
+                }
+                
+                // Filter by type if selected
+                const typeFilter = document.getElementById('typeFilter').value;
+                let filteredTransactions = transactions;
+                if (typeFilter) {
+                    filteredTransactions = transactions.filter(t => t.transaction_type === typeFilter);
+                }
+                
+                // Update statistics
+                updateStats(filteredTransactions);
+                
+                // Build table
+                let html = '<table><thead><tr>';
+                html += '<th>Date & Time</th>';
+                html += '<th>Account</th>';
+                html += '<th>Description</th>';
+                html += '<th>Narration</th>';
+                html += '<th>Type</th>';
+                html += '<th>Debit</th>';
+                html += '<th>Credit</th>';
+                html += '<th>Balance</th>';
+                html += '<th>Reference ID</th>';
+                html += '<th>Status</th>';
+                html += '</tr></thead><tbody>';
+                
+                filteredTransactions.forEach(txn => {
+                    const date = new Date(txn.transaction_date);
+                    const formattedDate = date.toLocaleString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    
+                    // Get account info
+                    const account = allAccounts.find(a => a.account_number === txn.account_number);
+                    const accountInfo = account ? `${account.customer_name || account.customer_id}<br><small>${txn.account_number}</small>` : txn.account_number;
+                    
+                    // Transaction type badge
+                    let typeBadge = '';
+                    if (txn.transaction_type === 'credit') {
+                        typeBadge = '<span class="transaction-type type-credit">CREDIT</span>';
+                    } else if (txn.transaction_type === 'debit') {
+                        typeBadge = '<span class="transaction-type type-debit">DEBIT</span>';
+                    } else {
+                        typeBadge = '<span class="transaction-type type-transfer">TRANSFER</span>';
+                    }
+                    
+                    // Status
+                    let statusClass = 'status-success';
+                    if (txn.status === 'FAILED') statusClass = 'status-failed';
+                    if (txn.status === 'PENDING') statusClass = 'status-pending';
+                    
+                    // Narration display
+                    const narrationDisplay = txn.narration ? `<small style="font-style: italic; color: #666;">${txn.narration}</small>` : '-';
+                    
+                    html += `<tr>
+                        <td>${formattedDate}</td>
+                        <td>${accountInfo}</td>
+                        <td>${txn.description}</td>
+                        <td>${narrationDisplay}</td>
+                        <td>${typeBadge}</td>
+                        <td class="debit">${txn.debit_amount > 0 ? '₹' + parseFloat(txn.debit_amount).toLocaleString('en-IN', {minimumFractionDigits: 2}) : '-'}</td>
+                        <td class="credit">${txn.credit_amount > 0 ? '₹' + parseFloat(txn.credit_amount).toLocaleString('en-IN', {minimumFractionDigits: 2}) : '-'}</td>
+                        <td class="balance">₹${parseFloat(txn.balance || 0).toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+                        <td><small>${txn.reference_id}</small></td>
+                        <td><span class="${statusClass}">${txn.status}</span></td>
+                    </tr>`;
+                });
+                
+                html += '</tbody></table>';
+                document.getElementById('transactionsList').innerHTML = html;
+            } catch (error) {
+                document.getElementById('transactionsList').innerHTML = `
+                    <div style="padding: 20px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px;">
+                        <h3 style="color: #721c24;">❌ Error Loading Transactions</h3>
+                        <p style="color: #721c24;">Error: ${error.message}</p>
+                    </div>
+                `;
+                console.error('Error:', error);
+            }
+        }
+
+        function updateStats(transactions) {
+            const totalCount = transactions.length;
+            const totalCredits = transactions.reduce((sum, t) => sum + parseFloat(t.credit_amount || 0), 0);
+            const totalDebits = transactions.reduce((sum, t) => sum + parseFloat(t.debit_amount || 0), 0);
+            const netFlow = totalCredits - totalDebits;
+            
+            document.getElementById('totalTransactions').textContent = totalCount;
+            document.getElementById('totalCredits').textContent = '₹' + totalCredits.toLocaleString('en-IN', {minimumFractionDigits: 2});
+            document.getElementById('totalDebits').textContent = '₹' + totalDebits.toLocaleString('en-IN', {minimumFractionDigits: 2});
+            
+            const netFlowElement = document.getElementById('netFlow');
+            netFlowElement.textContent = '₹' + Math.abs(netFlow).toLocaleString('en-IN', {minimumFractionDigits: 2});
+            
+            if (netFlow > 0) {
+                netFlowElement.className = 'stat-value credit';
+            } else if (netFlow < 0) {
+                netFlowElement.className = 'stat-value debit';
+            } else {
+                netFlowElement.className = 'stat-value balance';
+            }
+        }
+
+        // Load data on page load
+        loadAccounts();
+        loadTransactions();
+    </script>
+</body>
+</html>

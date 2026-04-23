@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84" fill="none">
+  <!-- Grey circle background -->
+  <circle cx="42" cy="42" r="42" fill="#dedede"/>
+  <!-- Head: outlined ring -->
+  <circle cx="42" cy="30" r="12" stroke="#5f6368" stroke-width="4.5" fill="none"/>
+  <!-- Body: solid arch with flat bottom -->
+  <path d="M14 67C14 52.088 26.088 40 41 40h2c14.912 0 27 12.088 27 27H14z" fill="#5f6368"/>
+</svg>

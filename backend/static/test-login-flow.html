@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login Flow</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { background: #d4edda; }
+        .error { background: #f8d7da; }
+        button { padding: 10px 20px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Login Flow Test</h1>
+    
+    <div class="test">
+        <h3>Step 1: Test First Login Page</h3>
+        <button onclick="window.location.href='https://netbanking.hdfcbank.com/netbanking/'">
+            Go to First Login (netbanking.hdfcbank.com)
+        </button>
+    </div>
+    
+    <div class="test">
+        <h3>Step 2: Test Second Login Page with Customer ID</h3>
+        <button onclick="testLogin2()">
+            Go to Second Login with CID (now.hdfc.bank.in)
+        </button>
+    </div>
+    
+    <div class="test">
+        <h3>Step 3: Check Session Storage</h3>
+        <button onclick="checkSession()">Check Session</button>
+        <div id="sessionResult"></div>
+    </div>
+    
+    <div class="test">
+        <h3>Step 4: Test Image Loading</h3>
+        <button onclick="testImages()">Test Images</button>
+        <div id="imageResult"></div>
+    </div>
+    
+    <script>
+        function testLogin2() {
+            const testCid = '145231829'; // Bala's customer ID
+            const url = 'https://now.hdfc.bank.in/auth/realms/retail/protocol/openid-connect/auth?response_type=code&client_id=bb-web-client&state=bjVmYkpDb25sQkJjbDhJMTRnTllwbGk0U0xXYlVlckZucnp2Ty1TbEhFZGV-&redirect_uri=https%3A%2F%2Fnow.hdfc.bank.in%2Fretail-app%2Fselect-context&scope=openid&code_challenge=5L47KhQy_evCAO2Q31mmwX53KJDKWUX_uGNtgq9vA0E&code_challenge_method=S256&nonce=bjVmYkpDb25sQkJjbDhJMTRnTllwbGk0U0xXYlVlckZucnp2Ty1TbEhFZGV-&cid=' + testCid;
+            window.location.href = url;
+        }
+        
+        function checkSession() {
+            const cid = sessionStorage.getItem('customerId');
+            const result = document.getElementById('sessionResult');
+            if (cid) {
+                result.innerHTML = '<p class="success">✓ Customer ID found: ' + cid + '</p>';
+            } else {
+                result.innerHTML = '<p class="error">✗ No Customer ID in session</p>';
+            }
+        }
+        
+        function testImages() {
+            const images = [
+                'hdfc_logo_png.png',
+                'Logo.svg',
+                'cookie.svg',
+                'chrome.svg'
+            ];
+            
+            const result = document.getElementById('imageResult');
+            result.innerHTML = '<p>Testing images...</p>';
+            
+            let html = '';
+            images.forEach(img => {
+                const url = 'http://127.0.0.1:8000/static/images/' + img;
+                fetch(url)
+                    .then(response => {
+                        if (response.ok) {
+                            html += '<p class="success">✓ ' + img + ' - OK</p>';
+                        } else {
+                            html += '<p class="error">✗ ' + img + ' - ' + response.status + '</p>';
+                        }
+                        result.innerHTML = html;
+                    })
+                    .catch(err => {
+                        html += '<p class="error">✗ ' + img + ' - Error</p>';
+                        result.innerHTML = html;
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+name: hdfc-application
+services:
+  frontend:
+    build: .
+    image: hdfc-v1-frontend
+    container_name: hdfc-v1-frontend
+    ports:
+      - "3000:8000"
+    volumes:
+      - ./static:/app/static
+      - ./templates:/app/templates
+      - ./routes.py:/app/routes.py
+      - ./main.py:/app/main.py
+      - ./config.py:/app/config.py
+      - ./database.py:/app/database.py
+    env_file:
+      - .env
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - hdfc-v1-network
+
+  backend:
+    build: ./backend
+    image: hdfc-v1-backend
+    container_name: hdfc-v1-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./generated_pdfs:/app/generated_pdfs
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/hdfc_banking
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - hdfc-v1-network
+
+  db:
+    image: postgres:15-alpine
+    container_name: hdfc-v1-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hdfc_banking
+    ports:
+      - "5432:5432"
+    volumes:
+      - hdfc-v1-postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - hdfc-v1-network
+
+volumes:
+  hdfc-v1-postgres-data:
+
+networks:
+  hdfc-v1-network:
+    driver: bridge

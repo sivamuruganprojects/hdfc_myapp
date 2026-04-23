@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Session</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 { color: #333; }
+        .info { background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .success { background: #e8f5e9; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .error { background: #ffebee; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        button {
+            background: #1c3fca;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0e2391; }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔍 Session Test Page</h1>
+        <p>This page helps you test if the login session is working correctly.</p>
+    </div>
+
+    <div class="card">
+        <h2>Current Session Data</h2>
+        <div id="sessionData"></div>
+    </div>
+
+    <div class="card">
+        <h2>Actions</h2>
+        <button onclick="checkSession()">🔄 Refresh Session Data</button>
+        <button onclick="testLogin()">🔑 Test Login (kathir)</button>
+        <button onclick="clearSession()">🗑️ Clear Session</button>
+        <button onclick="goToDashboard()">📊 Go to Dashboard</button>
+        <button onclick="goToLogin()">🔐 Go to Login</button>
+    </div>
+
+    <div class="card">
+        <h2>API Test</h2>
+        <button onclick="testAPI()">🌐 Test Dashboard API</button>
+        <div id="apiResult"></div>
+    </div>
+
+    <script>
+        function checkSession() {
+            const customerId = localStorage.getItem('customerId');
+            const userName = localStorage.getItem('userName');
+            const userToken = localStorage.getItem('userToken');
+
+            let html = '';
+            
+            if (!customerId) {
+                html = '<div class="error"><strong>❌ No Session Found</strong><br>You are not logged in.</div>';
+            } else {
+                html = '<div class="success"><strong>✅ Session Active</strong></div>';
+                html += '<div class="info">';
+                html += '<strong>Customer ID:</strong> ' + customerId + '<br>';
+                html += '<strong>User Name:</strong> ' + userName + '<br>';
+                html += '<strong>User Token:</strong> ' + userToken;
+                html += '</div>';
+            }
+
+            document.getElementById('sessionData').innerHTML = html;
+        }
+
+        function testLogin() {
+            // Simulate a successful login
+            localStorage.setItem('userToken', 'user-token-490447663');
+            localStorage.setItem('customerId', '490447663');
+            localStorage.setItem('userName', 'kathir');
+            
+            alert('✅ Test login successful!\nCustomer ID: 490447663\nName: kathir');
+            checkSession();
+        }
+
+        function clearSession() {
+            localStorage.clear();
+            alert('🗑️ Session cleared!');
+            checkSession();
+        }
+
+        function goToDashboard() {
+            window.location.href = '/dashboard';
+        }
+
+        function goToLogin() {
+            window.location.href = '/login2';
+        }
+
+        async function testAPI() {
+            const customerId = localStorage.getItem('customerId');
+            
+            if (!customerId) {
+                document.getElementById('apiResult').innerHTML = '<div class="error">❌ No customer ID in session. Login first.</div>';
+                return;
+            }
+
+            try {
+                document.getElementById('apiResult').innerHTML = '<div class="info">⏳ Loading...</div>';
+                
+                const response = await fetch('/api/dashboard/user/' + customerId);
+                const data = await response.json();
+                
+                let html = '<div class="success">✅ API Response:</div>';
+                html += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                
+                document.getElementById('apiResult').innerHTML = html;
+            } catch (error) {
+                document.getElementById('apiResult').innerHTML = '<div class="error">❌ Error: ' + error.message + '</div>';
+            }
+        }
+
+        // Check session on page load
+        checkSession();
+    </script>
+</body>
+</html>

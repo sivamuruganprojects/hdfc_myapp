@@ -1,0 +1,28 @@
+<svg width="362" height="400" viewBox="0 0 362 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.333374" width="361.333" height="400" rx="16" fill="url(#paint0_linear_19055_84812)"/>
+<mask id="mask0_19055_84812" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="362" height="400">
+<rect x="0.333374" width="361.333" height="400" rx="16" fill="url(#paint1_linear_19055_84812)"/>
+</mask>
+<g mask="url(#mask0_19055_84812)">
+<ellipse cx="19.5103" cy="-64" rx="240.216" ry="238" fill="url(#paint2_linear_19055_84812)"/>
+<ellipse cx="21.5289" cy="7" rx="126.164" ry="125" fill="url(#paint3_linear_19055_84812)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_19055_84812" x1="0.333374" y1="0" x2="357.952" y2="403.294" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C07ECA"/>
+<stop offset="1" stop-color="#8A34A2"/>
+</linearGradient>
+<linearGradient id="paint1_linear_19055_84812" x1="0.333374" y1="0" x2="398.275" y2="359.474" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CE30DC"/>
+<stop offset="1" stop-color="#310037"/>
+</linearGradient>
+<linearGradient id="paint2_linear_19055_84812" x1="19.5103" y1="-302" x2="19.5103" y2="174" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#A551B7" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint3_linear_19055_84812" x1="21.5289" y1="-118" x2="21.5289" y2="132" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#A551B7" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

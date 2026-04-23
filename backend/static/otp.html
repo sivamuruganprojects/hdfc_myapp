@@ -1,0 +1,1855 @@
+<html class="" lang="en" dir=""><head><script src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/adobe-analytics/adb-analytics-helper.min.js?v=7.0.6"></script><script src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/adobe-analytics/adb-analytics-common.min.js?v=7.0.6"></script><script src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/adobe-analytics/adb-analytics-trigger.min.js?v=7.0.6"></script><script src="https://assets.adobedtm.com/80673311e435/7a60ff6240bf/launch-9df2c3d77fa5.min.js"></script></head><body class="identity-page--background-1 identity-page--ready identity-page--background-4"><div id="bb-coming-soon-modal-header" hidden=""></div>
+<div id="bb-coming-soon-modal-body" hidden="">
+    <div class="bb-block text-center mt-0">
+        <img alt="Coming soon" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/coming_soon.svg" loading="lazy">
+        <div id="coming-soon-header" class="pt-3 pb-1 bb-heading-2"> 
+            Coming Soon... 
+        </div>
+    </div>
+    <div id="coming-soon-description" class="bb-block text-center bb-text-default terms-conditions" data-role="coming-soon-modal__body">
+        We are working to improve your experience with our new site.
+    </div>
+    <hr class="my-4">
+    <div class="bb-button-bar bb-button-bar--center">
+        <button id="coming-soon-close-btn" class="btn btn-primary btn-md btn-unstyled">Close</button>
+    </div>
+</div>
+
+<script nonce="" type="text/javascript">
+(function() {
+  document.body.addEventListener('click', function(event) {
+    if (event.target && event.target.id === 'coming-soon-close-btn') {
+        event.preventDefault();
+      if (loginController) {
+        loginController.hideComingSoonModal();
+      }
+    }
+  });
+})();
+</script>
+
+
+
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="same-origin">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sign in to Retail</title>
+    <link rel="icon" href="/auth/resources/ctzsm/login/hdfc-retail-web/assets/img/favicon.png">
+            <link href="/auth/resources/ctzsm/login/hdfc-retail-web/lib/backbase-theme/dist/backbase-theme.css?v=7.0.6" rel="stylesheet" defer="" fetchpriority="low">
+            <link href="/auth/resources/ctzsm/login/hdfc-retail-web/global/global.min.css?v=7.0.6" rel="stylesheet" defer="" fetchpriority="low">
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/plugins/bh-scr-prod.min.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/global/plugins.min.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/lib/backbase-identity/scripts/load-background.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/dropdownHandler.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/modal.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/selectDeviceForm.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/checkDeviceForm.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/passwordField.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/usernameThenPassword.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/otpVerifyForm.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/scripts/customerSupportModal.js?v=7.0.6" type="text/javascript" defer=""></script>
+          <script nonce="" src="/auth/resources/ctzsm/login/hdfc-retail-web/global/global.min.js?v=7.0.6" type="text/javascript" defer=""></script>
+    
+    <script nonce="" type="text/javascript">
+        let appGenParams = {};
+        let ssoObj = {};
+        let blackoutMsg = {};
+        let envParams = {};
+        let sessionMgmt = {};
+        let bioCatch = {};
+        let passwordLess = {};
+        let tempObj = {};
+        let bhScrController = {};
+        let localResourcePath = "/auth/resources/ctzsm/login/hdfc-retail-web";
+        const footerData = {
+          copyright: "© Copyright HDFC Bank Ltd. ",
+          tcUrl: "https://www.hdfcbank.com/personal/useful-links/terms-and-conditions",
+          privacyUrl: "https://www.hdfcbank.com/personal/useful-links/privacy"
+        };
+        let restartLoginFlowUrl = "https://now.hdfc.bank.in/retail-app/";
+        let selectedLocale = document.documentElement.lang || 'en';
+        let adobePreviousUrl = (window && window.sessionStorage) ? window.sessionStorage.getItem('prevUrl') : '';
+        envParams.encryptionAlgorithm = 'AES256';
+        envParams.enableMinification = 'true';
+        envParams.releaseVersionTag = '7.0.6';
+        envParams.devRevProductKey = '';
+        envParams.nonce = "OHTlMjdaRawJ5Eapm0ZnZQ==";
+        envParams.adobeLaunchUrl = 'https://assets.adobedtm.com/80673311e435/7a60ff6240bf/launch-9df2c3d77fa5.min.js';
+        envParams.appSupportedBrowserVersion = {
+          "Chrome": {
+              "version": "125+",
+              "allowedGap": ""
+          },
+          "Firefox": {
+              "version": "126+",
+              "allowedGap": ""
+          },
+          "Edge": {
+              "version": "125+",
+              "allowedGap": ""
+          },
+          "Safari": {
+              "version": "17.6+",
+              "allowedGap": ""
+          },
+        };
+        appGenParams.browserCompatibilityFeatureFlag = "";
+        appGenParams.devRevFeatureFlag = "false";
+        appGenParams.registrationFeatureFlag = "false";
+        appGenParams.registrationApplicationForm = "https://now.hdfc.bank.in/content/dam/hdfc-bank-cms/assets/corebanking/nb/en/v1/forms/Download_NB_Registration_form.pdf";
+        const devRevConstants = {"SESSION_TOKEN": "devrev_session-token", "SKIP_RESTART": "devrev_skip-restart"};
+
+        function showChildModal(childHeaderImplantId, childBodyImplantId) {
+          // Prevent duplicate calls
+          if (window.showChildModalInProgress) {
+            return;
+          }
+          
+          // Set flag to prevent duplicate execution
+          window.showChildModalInProgress = true;
+          
+          try {
+            const modal = document.querySelector('.modal-dialog');
+            const modalContent = document.querySelector('.modal-dialog .modal-content');
+            
+            if (!modal || !modalContent) {
+              return;
+            }
+            
+            // Check if header and body elements exist
+            const headerElement = document.getElementById(childHeaderImplantId);
+            const bodyElement = document.getElementById(childBodyImplantId);
+            
+            if (!headerElement || !bodyElement) {
+              console.warn('Modal elements not found:', childHeaderImplantId, childBodyImplantId);
+              return;
+            }
+            
+            modal.querySelector('.modal-content').classList.add('hide-modal-content');
+
+            const modalContentEl = document.createElement('div');
+
+            // checking whether childBodyImplantId is bb-cancel-modal-body if Yes do this
+            if(childBodyImplantId === 'bb-cancel-modal-body') {
+              modalContentEl.classList.add('modal-content','is-cancel-transaction-modal');
+            } else {
+              modalContentEl.classList.add('modal-content');
+            }
+           
+            const modalHeaderEl = document.createElement('div');
+            modalHeaderEl.classList.add('modal-header');
+            modalHeaderEl.innerHTML = headerElement.innerHTML;
+
+            const modalBodyEl = document.createElement('div');
+            modalBodyEl.classList.add('modal-body');
+            modalBodyEl.innerHTML = bodyElement.innerHTML;
+
+            modalContentEl.appendChild(modalHeaderEl);
+            modalContentEl.appendChild(modalBodyEl);
+
+            modal.appendChild(modalContentEl);
+           
+            const buttons = modalContentEl.getElementsByTagName('button');
+            if (buttons && buttons[0]) {
+              buttons[0].focus();
+            }
+             
+            // Select all elements with the class 'is-cancel-transaction-modal'
+            const cancelModals = document.querySelectorAll('.is-cancel-transaction-modal');
+            // If more than one is found, keep the first and remove the rest
+            if (cancelModals.length > 1) {
+              for (let i = 1; i < cancelModals.length; i++) {
+                  cancelModals[i].remove();
+              }
+            }
+          } finally {
+            // Reset flag after a short delay
+            setTimeout(() => {
+              window.showChildModalInProgress = false;
+            }, 100);
+          }
+        }
+
+        function hideChildModal() {
+          // Prevent duplicate calls by checking if operation is already in progress
+          if (window.hideChildModalInProgress) {
+            return;
+          }
+          
+          // Set flag to prevent duplicate execution
+          window.hideChildModalInProgress = true;
+          
+          try {
+            const modal = document.getElementById('bb-modal');
+            if (!modal) {
+              return;
+            }
+            
+            const modalContents = modal.querySelectorAll('.modal-content');
+            if(modalContents.length === 1) {
+              if (modalController && typeof modalController.hideModal === 'function') {
+                modalController.hideModal();
+              }
+            } else {
+              modalContents.forEach((element) => {
+                  if(!element.classList.contains('hide-modal-content')) {
+                      element.remove();
+                  }
+              });
+              const hiddenModalContent = modal.querySelector('.modal-content.hide-modal-content');
+              if (hiddenModalContent) {
+                hiddenModalContent.classList.remove('hide-modal-content');
+              }
+            }
+          } finally {
+            // Reset flag after a short delay to allow for proper cleanup
+            setTimeout(() => {
+              window.hideChildModalInProgress = false;
+            }, 100);
+          }
+        }
+
+        function handleDigicertLoad() {
+          const digicertGif = document.querySelector(".digicert-img");
+          const digicertImage = document.querySelector(".digicert-placeholder");
+          if(!digicertGif) {
+            return;
+          }
+          if (digicertGif.complete && digicertGif.naturalWidth > 0) {
+              digicertImage.style.display = "none";
+              digicertGif.style.visibility = "visible";
+          } else {
+              digicertGif.addEventListener("load", function() {
+                digicertImage.style.display = "none";
+                digicertGif.style.visibility = "visible";
+              });
+          }
+        }
+
+        document.addEventListener("DOMContentLoaded",function(){
+            document.querySelector(".identity-container__form")?.classList.remove("invisible");
+
+            if(modalController) {
+              modalController.showChildModal = showChildModal;
+              modalController.hideChildModal = hideChildModal;
+            }
+            handleDigicertLoad();
+        })
+        /***** Adobe_Analytics && Bhscr *****/
+        document.addEventListener('readystatechange', function (event) {
+            if (event.target.readyState === "complete") {
+                adobeAnalyticsPageLoadEventCaptureController.invokeLogAdobePageEvent();
+                bhScrController.setContextName();
+            }
+        });
+        /***** Adobe_Analytics && Bhscr*****/
+    </script>
+<script> if (typeof history.replaceState === 'function') {  history.replaceState({}, "some title", "https://now.hdfc.bank.in/auth/realms/retail/login-actions/reset-credentials?execution=043a817c-d6ac-4bcc-aa3c-6901af73d655&client_id=bb-web-client&tab_id=YFyuoIurJhA"); }</script>
+
+  <script nonce="" type="text/javascript">
+     document.addEventListener('DOMContentLoaded', function() {
+       if (typeof loadBackground === 'function') {
+         loadBackground();
+       }
+
+       // Login background click handler
+       const loginBackgroundDiv = document.getElementById('login-background-div');
+       if (loginBackgroundDiv && loginBackgroundDiv.classList.contains('template-login-background')) {
+         loginBackgroundDiv.addEventListener('click', function() {
+           window.open('https://v.hdfcbank.com/top-common-frauds.html');
+         });
+       }
+
+       // Image error handler
+       const loginBackgroundImg = document.getElementById('login-background-img');
+       if (loginBackgroundImg && loginBackgroundImg.classList.contains('template-login-bg-img')) {
+         loginBackgroundImg.addEventListener('error', function() {
+           this.src = '/auth/resources/ctzsm/login/hdfc-retail-web/assets/login-bg-13.png';
+         });
+         loginBackgroundImg.src = "https://now.hdfc.bank.in/content/dam/hdfc-bank-cms/assets/corebanking/nb/en/v1/images/login-assets/login.svg";
+       }
+     });
+  </script>
+  <div id="layout-container">
+    <div id="virtualKeybd" class="virtual-keybd-wrapper ue-block"></div>
+    <div id="loader-overlay" class="overlay" style="display: none;">
+      <div id="loaderLottie" class="loader-lottie"></div>
+    </div>
+    
+    <div class="bb-stack bb-stack--wrap vh-100 ">
+      <div class="bb-stack__item bb-stack__item--fill identity-bg-layout clickable template-login-background" id="login-background-div">
+        <img alt="" id="login-background-img" class="template-login-bg-img" loading="lazy" src="https://now.hdfc.bank.in/content/dam/hdfc-bank-cms/assets/corebanking/nb/en/v1/images/login-assets/login.svg">
+      </div>
+      <div class="bb-stack__break bb-stack__break--lg-down"></div>
+      <div class="bb-stack__item bb-stack__item--fill identity-container">
+          <div class="identity-container__panel identity-container__panel--animated">
+            <div id="kc-header" class="d-none">
+              <div id="kc-header-wrapper" class=""><div class="kc-logo-text"><span>Retail</span></div></div>
+            </div>
+            <div class="identity-container__form">
+              <header class="">
+                <h1 class="login-page-title-txt bb-heading-2" id="kc-page-title">        <div class="testing-banner text-center p-3 hideBanner" id="uat-banner">
+            <p class="banner-font-color m-auto">Use this website for Testing Purposes only</p>
+            <script nonce="" type="text/javascript">
+                /***** Mapping BioCatch Session ID from backend *****/
+                bioCatch.sessionId = '';
+                if (bhScrController && bhScrController.init) {
+                    bhScrController.init();
+                }
+                /***** Mapping BioCatch Session ID from backend *****/
+            </script>
+        </div>
+        <div class="">
+            <div class="identity-logo bb-block"></div>
+        </div>
+        <div class="mb-2">Reset Your Password</div>
+</h1>
+              </header>
+
+
+
+
+        <div class="pb-3"> 
+            <div class="bs-stepper">
+                    <div class="bs-stepper-content">
+<div id="step-2-part" class="content active dstepper-block" role="tabpanel" data-adobe-id="adb-reset-pwd-enter-registered-mobile" data-bhscr-id="reset_password_mobile_number_page">
+    <form id="kc-reset-password-form-step-2" class="" action="https://now.hdfc.bank.in/auth/realms/retail/login-actions/reset-credentials?session_code=XTQnOTuke_PKPMM9wPtLMTVFFHd1N5opOllkU1Nk0l0&amp;execution=043a817c-d6ac-4bcc-aa3c-6901af73d655&amp;client_id=bb-web-client&amp;tab_id=YFyuoIurJhA" method="post">
+        <div class="form-group">
+            <div class="">
+                <label for="mobile-number" class="form-label">Registered Mobile Number</label>
+            </div>
+            <div>
+                <div class="mobile-number-section">
+                    <div class="country-code">
+                        <input type="text" id="countryCode" name="countryCode" class="form-control mobile-number reset-country-code-input" maxlength="6" autocomplete="off">
+                        <div id="errorCountryCode" class="invalid-feedback error-message mt-2" style="display: none;">Please enter the correct country code and mobile number</div>
+                    </div>
+                    <div class="mobile-number-input">
+                        <input type="text" id="mobile-number" aria-label="Enter the Registered Mobile Number" name="mobile-number" class="form-control mobile-number reset-mobile-number-input" maxlength="10" autocomplete="off">
+                        <div id="errorMobileNumber" class="invalid-feedback error-message mt-2" style="display: none;">Please enter the correct mobile number</div>
+                        <div id="errorMobileNumberLimit" class="invalid-feedback error-message mt-2" style="display: none;">Please enter a 10-digit mobile number</div>
+                        <div id="errorMobileNumberRequired" class="invalid-feedback error-message mt-2" style="display: none;">Please enter the mobile number registered with us</div>
+                        <div id="errorMobileNumberNotRegistered" class="invalid-feedback error-message mt-2" style="display: none;">
+                           Please enter the mobile number registered with us
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bb-block bb-block--md bb-form-field bb-form-field--md bb-block bb-block--xl submit-btn">
+            <div id="kc-form-buttons" class="bb-button-bar bb-button-bar--reverse">
+                <input class="btn btn-block  login-button reset-continue-btn" name="continue" id="reset-pass-continue-btn" type="submit" value="Continue">
+            </div>
+            <div id="back-to-login-btn" class="bb-button-bar bb-button-bar--reverse">
+                <a class="btn btn-block  btn-secondary reset-back-to-login-btn" name="backToLogin" id="kc-back-to-login" type="button" tabindex="0">
+                    Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+<script nonce="" type="text/javascript">
+    (function() {
+        // Event delegation for country code input formatting
+        document.body.addEventListener('input', function(event) {
+            const target = event.target;
+            if (target.id === 'countryCode' && target.classList.contains('reset-country-code-input')) {
+                target.value = target.value.replace(/[^-0-9+]/g, '').replace(/(\..*)\./g, '$1').replace(/([+-])\1+/g, '$1');
+            }
+            
+            // Mobile number input formatting
+            if (target.id === 'mobile-number' && target.classList.contains('reset-mobile-number-input')) {
+                target.value = target.value.replace(/[^0-9]/g, '');
+            }
+        });
+        
+        // Event delegation for field validation on blur
+        document.body.addEventListener('blur', function(event) {
+            const target = event.target;
+            if (typeof resetPasswordController !== 'undefined' && typeof resetPasswordController.validateField === 'function') {
+                if ((target.id === 'countryCode' && target.classList.contains('reset-country-code-input')) ||
+                    (target.id === 'mobile-number' && target.classList.contains('reset-mobile-number-input'))) {
+                    resetPasswordController.validateField(target);
+                }
+            }
+        },true);
+        
+        // Event delegation for back to login button
+        document.body.addEventListener('click', function(event) {
+            const target = event.target;
+            if (target.id === 'kc-back-to-login' && target.classList.contains('reset-back-to-login-btn')) {
+                if (typeof resetPasswordController !== 'undefined' && typeof resetPasswordController.confirmTransactionCancel === 'function') {
+                    resetPasswordController.confirmTransactionCancel();
+                }
+            }
+        });
+    })();
+</script>
+    <div class="mfa-modal-container">
+    <div id="mfa-kavach-choose-authenticator-modal-header" class="mb-4" hidden="">
+        <h2 id="mfa-kavach-choose-authenticator-header" class="title bb-heading-2"></h2>
+    </div>
+    <div id="mfa-kavach-choose-authenticator-modal-body" hidden="">
+        <div class="choose-authenticator-container" data-bhscr-id="mfa_choose_authenticator_page">
+            <div class="bb-text-default mb-3 mt-4">Using the HDFC Bank app</div>
+            <div id="error-message" class="mb-4 d-none">
+                <div role="alert" class="alert show alert-warning fade">
+                    <div class="alert-body">
+                        <div class="alert-icon">
+                            <em role="img" class="bb-icon bb-icon-warning bb-icon--md bb-icon--warning" aria-hidden="true"></em>
+                        </div>
+                        <div class="alert-content">
+                            <strong role="heading" aria-level="2" data-role="alert-title"></strong>
+                            <div class="alert-description" data-role="alert-content">
+                                <span id="alert-description-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-0 choose-authenticator-section justify-content-between mb-4">
+                <div class="otp-btn p-3 role-button kavach-app-notification-btn" role="button" id="app-notification-btn" tabindex="0">
+                    <span class="app-notification-icon"></span>
+                    <div class="d-flex flex-column align-items-center align-items-sm-start">
+                        <span class="bb-text-default bb-text-semi-bold">App Notification</span>
+                        <span class="bb-support bb-subtitle mt-1">Send Now</span>
+                    </div>
+                </div>
+                <div class="otp-btn p-3 role-button text-disabled bg-disabled disabled d-none" role="button" id="showQrCode" tabindex="0">
+                    <span class="qr-code-icon"></span>
+                    <div class="d-flex flex-column align-items-center align-items-sm-start">
+                        <span class="bb-text-default bb-text-semi-bold">QR Code</span>
+                        <span class="bb-support bb-subtitle mt-1">Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+            <div class="d-none" id="accordion-container">
+                <div class="d-flex compatible-browsers-cross kavach-accordion-toggle" id="accordion-toggle">
+                    <div class="accordion mt-2 mb-2 me-3">
+                        <span class="bb-text-semi-bold bb-text-default">Or without using HDFC Bank app</span>
+                    </div>
+                <button class="down-arrow mt-2" id="accordion-arrow"></button>
+                </div>
+                <div class="panel d-none mt-4" id="accordion-mfa">
+                    <div id="authenticator-list" class="row g-0 choose-authenticator-section justify-content-between">
+                    </div>
+                </div>
+            </div>
+            <hr class="divider-hr my-4">
+            <div class="bb-button-bar bb-button-bar--center p-0">
+                <button class="bb-button-bar__button btn btn-primary btn-md bb-text-semi-bold btn-unstyled kavach-choose-cancel-btn" id="kavach-cancel-btn">
+                    Cancel
+                </button>
+            </div>
+            <span class="d-block bb-subtitle terms-conditions mt-4 text-center">
+                Note: Read <a class="bb-text-semi-bold hyper-link" href="https://www.hdfcbank.com/personal/need-help/faqs" target="_blank">FAQs</a> or contact Customer Care at
+            </span>
+            <span class="d-block bb-subtitle terms-conditions text-center">Domestic: 1800 1600 / 1800 2600 |
+                International: +91 2261717606
+            </span>
+        </div>
+    </div>
+
+    <script nonce="" type="text/javascript">
+      (function() {
+        // Check if the script has already been loaded to prevent duplicate event bindings
+        if (window.kavachEventHandlersInitialized) {
+          console.log("Kavach event handlers already initialized. Skipping duplicate initialization.");
+          return;
+        }
+
+        // Create a namespace for event handlers
+        window.kavachEventHandlersInitialized = true;
+        
+        // Store original event handlers to avoid duplicates
+        const originalClickHandler = function(event) {
+          const target = event.target;
+
+          const appNotificationBtn = target.closest('#app-notification-btn');
+          if (appNotificationBtn && appNotificationBtn.classList.contains('kavach-app-notification-btn')) {
+            event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.handleAppNotification === 'function') {
+              kavachOTPController.handleAppNotification();
+            }
+          }
+          
+          const accordionToggle = target.closest('#accordion-toggle');
+          if (accordionToggle || target.id === 'accordion-toggle' || target.id === 'accordion-arrow') {
+            event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.showOrHideAccordion === 'function') {
+              kavachOTPController.showOrHideAccordion();
+            }
+          }
+          
+          if (target.id === 'kavach-cancel-btn' && target.classList.contains('kavach-choose-cancel-btn')) {
+            event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onCancel === 'function') {
+              kavachOTPController.onCancel();
+            }
+          }
+        };
+
+        const originalKeydownHandler = function(event) {
+          const target = event.target;
+          
+          const appNotificationBtn = target.closest('#app-notification-btn');
+          if (appNotificationBtn && appNotificationBtn.classList.contains('kavach-app-notification-btn') && 
+              (event.key === 'Enter')) {
+              event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.handleAppNotification === 'function') {
+              kavachOTPController.handleAppNotification();
+            }
+          }
+          
+          const accordionToggleKeyboard = target.closest('#accordion-toggle');
+          if ((accordionToggleKeyboard || target.id === 'accordion-toggle' || target.id === 'accordion-arrow') && 
+              (event.key === 'Enter')) {
+            event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.showOrHideAccordion === 'function') {
+              kavachOTPController.showOrHideAccordion();
+            }
+          }
+          
+          if (target.id === 'kavach-cancel-btn' && target.classList.contains('kavach-choose-cancel-btn') && 
+              (event.key === 'Enter')) {
+            event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onCancel === 'function') {
+              kavachOTPController.onCancel();
+            }
+          }
+        };
+
+        // Store handlers for potential cleanup later
+        window.kavachClickHandler = originalClickHandler;
+        window.kavachKeydownHandler = originalKeydownHandler;
+
+        // Only add event listeners if they haven't been added before
+        document.body.addEventListener('click', originalClickHandler);
+        document.body.addEventListener('keydown', originalKeydownHandler);
+
+        // Add a cleanup method to remove event listeners if needed
+        window.kavachCleanupEventHandlers = function() {
+          if (window.kavachClickHandler) {
+            document.body.removeEventListener('click', window.kavachClickHandler);
+          }
+          if (window.kavachKeydownHandler) {
+            document.body.removeEventListener('keydown', window.kavachKeydownHandler);
+          }
+          window.kavachEventHandlersInitialized = false;
+        };
+      })();
+    </script>
+    <div id="mfa-choose-authenticator-modal-header" class="mb-4" hidden="">
+        <h2 id="mfa-choose-authenticator-header" class="title bb-heading-2"></h2>
+    </div>
+    <div id="mfa-choose-authenticator-modal-body" hidden="">
+        <div class="choose-authenticator-container" data-bhscr-id="mfa_choose_authenticator_page">
+            <div class="bb-text-default mb-3 mt-3">Please select a method to verify your identity.</div>
+            <div id="error-message" class="mb-4 d-none">
+                <div role="alert" class="alert show alert-warning fade">
+                    <div class="alert-body">
+                        <div class="alert-icon">
+                            <em role="img" class="bb-icon bb-icon-warning bb-icon--md bb-icon--warning" aria-hidden="true"></em>
+                        </div>
+                        <div class="alert-content justify-content-center">
+                            <strong role="heading" aria-level="2" data-role="alert-title"></strong>
+                            <div class="alert-description" data-role="alert-content">
+                                <span id="alert-description-text"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="authenticator-list" class="row g-0 choose-authenticator-section justify-content-between mb-4">
+            </div>
+            <hr class="divider-hr my-4">
+            <div class="bb-button-bar bb-button-bar--center p-0">
+                <button id="mfa-authenticator-cancel-btn" class="mfa-choose-cancel-btn bb-button-bar__button btn btn-primary btn-md bb-text-semi-bold btn-unstyled">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script nonce="" type="text/javascript">
+        (function() {
+        // Click events delegation
+        document.body.addEventListener('click', function(event) {
+            const target = event.target;
+            
+            // Cancel button handler
+            if (target.id === 'mfa-authenticator-cancel-btn' && target.classList.contains('mfa-choose-cancel-btn')) {
+            event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onCancel === 'function') {
+                kavachOTPController.onCancel();
+            }
+            }
+            
+            // Authenticator option selection handler (for dynamically added authenticator buttons)
+            if (target.classList.contains('authenticator-option') || target.closest('.authenticator-option')) {
+            event.preventDefault();
+            const authenticatorElement = target.classList.contains('authenticator-option') ? target : target.closest('.authenticator-option');
+            const authenticatorType = authenticatorElement.getAttribute('data-authenticator-type');
+            
+            if (typeof mfaChooseAuthenticatorController !== 'undefined' && typeof mfaChooseAuthenticatorController.selectAuthenticator === 'function') {
+                mfaChooseAuthenticatorController.selectAuthenticator(authenticatorType, authenticatorElement);
+            }
+            }
+        });
+
+        })();
+    </script>
+  <div id="otp-verification-modal-header" hidden="">
+    <header class="title bb-heading-2 text-center mb-0" id="otp-header">Please verify yourself</header>
+  </div>
+  <div id="otp-verification-modal-body" hidden="">
+    <div class="otp-container" data-bhscr-id="mfa_otp_verification_page">
+      <div class="mt-4">
+        <div class="d-flex flex-row justify-content-center mb-2">
+          <span class="step-clock-img"></span>
+          <span id="otp-timer" class="clock-icon bb-subtitle"></span>
+        </div>
+        <div id="otp-progress-bar">
+          <div class="progress">
+            <div class="progress-bar-timer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="justify-content-center d-flex mt-4 w-100 key-space">
+        <form [formgroup]="form" class="form-width" onsubmit="return false;">
+          <div id="otpMessageContainer" class="bb-text-default text-center mb-3"></div>
+          <div class="d-flex justify-content-center w-100 flex-nowrap">
+            <div class="d-flex flex-column input-wrapper">
+              <div class="d-flex align-items-center">
+                <input type="text" title="Enter OTP" class="form-control password-otp w-268px mfa-otp-input" minlength="1" maxlength="6" aria-required="true" autocomplete="off" id="otpValue" value="" autofocus="">
+              </div>
+              <div>
+                <span class="bb-subtitle text-danger d-none justify-content-center mt-2" id="required-error">
+                  Please enter the 6-digit OTP.
+                </span>
+                <span class="bb-subtitle d-none justify-content-center mt-2" id="attemptsText">
+                  <span class="text-danger" aria-label="You have entered incorrect OTP.">You have entered incorrect
+                    OTP.</span>
+                  <span class="text-info text-disable-color" id="attempts-left">
+                  </span>
+                </span>
+                <span class="d-none bb-subtitle text-info text-center mt-3 text-disable-color" id="exhaustAttempts" aria-label="You have exhausted all the attempts for Resend OTP.">
+                  You have exhausted all the attempts for Resend OTP.
+                </span>
+              </div>
+            </div>
+            <button type="button" id="pinEl-eye-icon" aria-label="Hide OTP" class="eye-icon-open mfa-otp-eye-toggle mt-2 ms-2">
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="d-flex align-items-center justify-content-center bb-text-default mt-4" id="resendOtpDisabled">
+        <span class="text-info text-disable-color">
+          <span class="bb-text-semi-bold">Resend OTP</span>&nbsp;in</span>
+        <span class="step-clock-img mx-2"></span>
+        <span id="displayOtpTimer" class="bb-text-semi-bold">
+        </span>
+      </div>
+      <span class="d-none text-center mt-3" id="resendOtp">
+        <a tabindex="0" id="resend-link" title="resend otp" class="resend-link mfa-otp-resend">Resend OTP</a>
+        <span class="bb-subtitle text-info text-disable-color" id="attemptsLeft"></span>
+      </span>
+    </div>
+    <hr class="divider mt-4">
+    <div class="text-center modal-footer-btn-section">
+      <div class="modal-footer p-0">
+        <div class="bb-button-bar justify-content-center mt-4">
+          <button class="btn bb-button-bar__button btn-primary btn-unstyled mfa-otp-submit ms-md-3 ms-0" id="otp-submit-btn">
+            Submit</button>
+          <button class="btn bb-button-bar__button btn-secondary btn-unstyled mfa-otp-cancel me-md-0" id="otp-cancel-btn">
+            Cancel
+          </button>
+        </div>
+      </div>
+      <div class="bb-block text-center mt-4" data-role="verification-error-modal__body">
+        <p class="bb-subtitle bb-info-text mb-0">
+          Read <a id="mfa-otp-faq-link" href="https://www.hdfcbank.com/personal/need-help/net-banking-faqs" target="_blank" class="hyper-link bb-text-semi-bold mfa-otp-faq">FAQs</a> or contact customer care at
+          <br>
+          <span>
+            Domestic: 1800 1600 / 1800 2600
+          </span> |
+          <span>
+            International: +91 2261717606
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script nonce="" type="text/javascript">
+    (function() {
+      document.body.addEventListener('input', function(event) {
+        const target = event.target;
+
+        if (target.id === 'otpValue' && target.classList.contains('mfa-otp-input')) {
+          if (typeof otpCommonController !== 'undefined' && typeof otpCommonController.handleOtp === 'function') {
+            otpCommonController.handleOtp('otpValue', 'mfa-otp');
+          }
+        }
+        // otp past event disable for security purpose
+        if (target.id === 'otpValue') {
+            // Attach copy/paste prevention if not already attached
+            if (!target.dataset.listenerAdded) {
+                  target.addEventListener('copy', function(e) {
+                    e.preventDefault();
+                  });
+                  target.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                  });
+                  target.addEventListener('cut', function(e) {
+                    e.preventDefault();
+                  });
+                  target.dataset.listenerAdded = "true"; // flag to avoid duplicate listeners
+            }
+        }
+      });
+
+      // Blur events delegation (use capture phase for better reliability)
+      document.body.addEventListener('blur', function(event) {
+        const target = event.target;
+        
+        if (target.id === 'otpValue' && target.classList.contains('mfa-otp-input')) {
+          if (typeof otpCommonController !== 'undefined' && typeof otpCommonController.errorValidation === 'function') {
+            otpCommonController.errorValidation('otpValue');
+          }
+        }
+        // otp past event disable for security purpose
+        if (target.id === 'otpValue') {
+            // Attach copy/paste prevention if not already attached
+            if (!target.dataset.listenerAdded) {
+                  target.addEventListener('copy', function(e) {
+                    e.preventDefault();
+                  });
+                  target.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                  });
+                  target.addEventListener('cut', function(e) {
+                    e.preventDefault();
+                  });
+                  target.dataset.listenerAdded = "true"; // flag to avoid duplicate listeners
+            }
+        }
+      }, true); // Capture phase for blur events
+
+      document.body.addEventListener('click', function(event) {
+        const target = event.target;
+        
+       
+        if (target.id === 'pinEl-eye-icon' && target.classList.contains('mfa-otp-eye-toggle')) {
+          event.preventDefault();
+          if (typeof otpCommonController !== 'undefined' && typeof otpCommonController.hideOrShowInput === 'function') {
+            otpCommonController.hideOrShowInput('mfa-otp');
+          }
+        }
+        
+        
+         if (target.id === 'resend-link' && target.classList.contains('mfa-otp-resend')) {
+          event.preventDefault();
+          if (typeof mfaOTPController !== 'undefined' && typeof mfaOTPController.onResendClick === 'function') {
+            mfaOTPController.onResendClick();
+          }
+        }
+        
+         if (target.id === 'otp-submit-btn' && target.classList.contains('mfa-otp-submit')) {
+          event.preventDefault();
+          if (typeof mfaOTPController !== 'undefined' && typeof mfaOTPController.submit === 'function') {
+            mfaOTPController.submit();
+          }
+        }
+        
+         if (target.id === 'otp-cancel-btn' && target.classList.contains('mfa-otp-cancel')) {
+          event.preventDefault();
+          if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onCancel === 'function') {
+            kavachOTPController.onCancel();
+          }
+        }
+      });
+
+      document.body.addEventListener('keydown', function(event) {
+        const target = event.target;
+        if ((event.key === 'Enter' || event.key === ' ') && 
+            target.id === 'resend-link' && target.classList.contains('mfa-otp-resend')) {
+          event.preventDefault();
+          if (typeof mfaOTPController !== 'undefined' && typeof mfaOTPController.onResendClick === 'function') {
+            mfaOTPController.onResendClick();
+          }
+        }
+      });
+    })();
+</script>
+    <div id="split-otp-verification-modal-header" hidden="">
+        <header class="title bb-heading-2 text-center mb-0" id="split-otp-header">Please verify yourself</header>
+    </div>
+    <div id="split-otp-verification-modal-body" hidden="">
+        <div class="split-otp-container" data-bhscr-id="mfa_split_otp_verification_page">
+            <div class="mt-4">
+                <div class="d-flex flex-row justify-content-center mb-2">
+                    <span class="step-clock-img"></span>
+                    <span id="otp-timer" class="clock-icon bb-subtitle"></span>
+                </div>
+                <div id="otp-progress-bar">
+                    <div class="progress">
+                        <div class="progress-bar-timer"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="justify-content-center d-flex mt-4 w-100 key-space">
+                <form [formgroup]="form" class="form-width">
+                <div class="d-flex justify-content-center">
+                    <div id="splitOtpMessageContainer" class="bb-text-default text-center mb-3 col-9">
+                    Enter the 3-digit separate OTPs sent to your mobile number 
+                    <span id="number" class="bb-text-semi-bold"></span>
+                     and email address <span id="email" class="bb-text-semi-bold"></span></div></div>
+                    <div class="d-flex justify-content-center align-items-center">
+                        <div class="otp-input">
+                            <label class="form-label" for="smsOtp">SMS</label>
+                            <input type="text" class="mfa-split-sms-input hide-otp form-control password-split-otp w-126px" minlength="1" title="Enter SMS OTP" maxlength="3" aria-required="true" autocomplete="off" id="smsOtp" pattern="[0-9]*" value="" required="">
+                        </div>
+                        <div class="otp-input">
+                            <label class="form-label" for="emailOtp">Email</label>
+                            <input type="text" title="Enter Email OTP" class="mfa-split-email-input hide-otp form-control password-split-otp w-126px" minlength="1" maxlength="3" aria-required="true" autocomplete="off" id="emailOtp" pattern="[0-9]*" value="" required="">
+                        </div>
+                        <button type="button" id="pinEl-eye-icon" class="mfa-split-eye-toggle eye-icon-open align-icon" aria-label="Toggle OTP visibility">
+                        </button>
+                    </div>
+                    <div>
+                        <span class="bb-subtitle text-danger d-none justify-content-center mt-2" id="required-error">
+                            Please enter the OTP
+                        </span>
+                        <span class="bb-subtitle d-none justify-content-center mt-2" id="attemptsText">
+                           <span class="text-danger">You have entered incorrect OTP.&nbsp;</span>
+                           <span class="text-info text-disable-color" id="attempts-left"></span>
+                        </span>
+                         <span class="d-none bb-subtitle text-info text-center mt-3 text-disable-color" id="exhaustAttempts">
+                            You have exhausted all the attempts for Resend OTP.
+                        </span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-center bb-text-default mt-4" id="resendOtpDisabled">
+                        <span class="text-info text-disable-color">
+                            <span class="bb-text-semi-bold">Resend OTP</span>&nbsp;in</span>
+                        <span class="step-clock-img mx-2"></span>
+                        <span id="displayOtpTimer" class="bb-text-semi-bold">
+                        </span>
+                    </div>
+                    <span class="d-none text-center mt-3" id="resendOtp">
+                        <a tabindex="0" role="button" class="mfa-split-resend resend-link" id="resend-link" title="resend otp">Resend OTP</a>
+                        <span class="bb-subtitle text-info text-disable-color" id="attemptsLeft"></span>
+                    </span>
+                </form>
+            </div>
+            <hr class="divider mt-4">
+            <div class="text-center modal-footer-btn-section">
+                <div class="modal-footer p-0">
+                    <div class="bb-button-bar justify-content-center mt-4">
+                        <button class="mfa-split-submit btn bb-button-bar__button btn-primary btn-unstyled ms-md-3 ms-0" id="split-otp-submit-btn">
+                            Submit</button>
+                        <button class="mfa-split-cancel btn btn-secondary bb-button-bar__button btn-unstyled me-md-0" id="split-otp-cancel-btn">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+                <div class="bb-block bb-block--lg text-center mt-4" data-role="verification-error-modal__body">
+                    <p class="bb-subtitle bb-info-text">
+                        Read <a id="mfa-split-otp-faq-link" href="https://www.hdfcbank.com/personal/need-help/net-banking-faqs" target="_blank" class="mfa-split-faq hyper-link bb-text-semi-bold">FAQs</a> or contact customer care at
+                        <br>
+                        <span>
+                            Domestic: 1800 1600 / 1800 2600
+                        </span> |
+                        <span>
+                            International: +91 2261717606
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script nonce="" type="text/javascript">
+      (function() {
+        // Event delegation for all OTP modal interactions
+        
+        // Input events delegation
+        document.body.addEventListener('input', function(event) {
+          const target = event.target;
+          
+          // SMS OTP input
+          if (target.id === 'smsOtp' && target.classList.contains('mfa-split-sms-input')) {
+            if (typeof otpCommonController !== 'undefined' && typeof otpCommonController.handleOtp === 'function') {
+              otpCommonController.handleOtp('smsOtp', 'splitOtp');
+            }
+          }
+          
+          // Email OTP input
+          if (target.id === 'emailOtp' && target.classList.contains('mfa-split-email-input')) {
+            if (typeof otpCommonController !== 'undefined' && typeof otpCommonController.handleOtp === 'function') {
+              otpCommonController.handleOtp('emailOtp', 'splitOtp');
+            }
+          }
+        });
+
+        // Blur events delegation (use capture phase)
+        document.body.addEventListener('blur', function(event) {
+          const target = event.target;
+          
+          // SMS OTP blur
+          if (target.id === 'smsOtp' && target.classList.contains('mfa-split-sms-input')) {
+            if (typeof otpCommonController !== 'undefined' && typeof otpCommonController.errorValidation === 'function') {
+              otpCommonController.errorValidation('smsOtp');
+            }
+          }
+          
+          // Email OTP blur
+          if (target.id === 'emailOtp' && target.classList.contains('mfa-split-email-input')) {
+            if (typeof otpCommonController !== 'undefined' && typeof otpCommonController.errorValidation === 'function') {
+              otpCommonController.errorValidation('emailOtp');
+            }
+          }
+        }, true); // Capture phase is important for blur events
+
+        // Click events delegation
+        document.body.addEventListener('click', function(event) {
+          const target = event.target;
+          
+          // Eye icon toggle
+          if (target.id === 'pinEl-eye-icon' && target.classList.contains('mfa-split-eye-toggle')) {
+            event.preventDefault();
+            if (typeof otpCommonController !== 'undefined' && typeof otpCommonController.hideOrShowInput === 'function') {
+              otpCommonController.hideOrShowInput('splitOtp');
+            }
+          }
+          
+          // Resend OTP link
+          if (target.id === 'resend-link' && target.classList.contains('mfa-split-resend')) {
+            event.preventDefault();
+            if (typeof mfaSplitOTPController !== 'undefined' && typeof mfaSplitOTPController.onResendClick === 'function') {
+              mfaSplitOTPController.onResendClick();
+            }
+          }
+          
+          // Submit button
+          if (target.id === 'split-otp-submit-btn' && target.classList.contains('mfa-split-submit')) {
+            event.preventDefault();
+            if (typeof mfaSplitOTPController !== 'undefined' && typeof mfaSplitOTPController.submit === 'function') {
+              mfaSplitOTPController.submit();
+            }
+          }
+          
+          // Cancel button
+          if (target.id === 'split-otp-cancel-btn' && target.classList.contains('mfa-split-cancel')) {
+            event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onCancel === 'function') {
+              kavachOTPController.onCancel();
+            }
+          }
+        });
+
+        // Keyboard events delegation for accessibility
+        document.body.addEventListener('keydown', function(event) {
+          const target = event.target;
+          
+          // Handle Enter and Space for button-like elements
+          if ((event.key === 'Enter' || event.key === ' ') && target.id === 'resend-link' && target.classList.contains('mfa-split-resend')) {
+            event.preventDefault();
+            if (typeof mfaSplitOTPController !== 'undefined' && typeof mfaSplitOTPController.onResendClick === 'function') {
+              mfaSplitOTPController.onResendClick();
+            }
+          }
+        });
+      })();
+    </script>
+    <div id="mfa-channel-selection-modal-header" hidden="">
+        <h2 id="mfa-channel-selection-header" class="title bb-heading-2 text-center"></h2>
+    </div>
+    <div id="mfa-channel-selection-modal-body" hidden="">
+        <div class="mt-4" hidden="" id="timer-display" data-bhscr-id="mfa_channel_selection_page">
+            <div class="d-flex flex-row justify-content-center mb-2">
+               <span class="step-clock-img"></span>
+               <span id="otp-timer" class="clock-icon bb-subtitle"></span>
+            </div>
+            <div id="otp-progress-bar">
+               <div class="progress">
+                  <div class="progress-bar-timer"></div>
+               </div>
+            </div>
+         </div>
+         
+        <div class="channel-selection-container">
+            <div class="d-flex justify-content-center mt-4">
+                <label class="bb-text-regular-bold mb-0" id="channel-selection-subLabel"> </label>
+            </div>
+            <div class="mt-3">
+                <div class="form-group" id="channel-selection-options"></div>
+            </div>
+            <div id="no-email-warning" class="d-none">
+    <div role="alert" id="server-alerts" data-adobe-id="adb-login-input-error" class="login-alert alert
+                alert-warning
+            ">
+        <div class="alert-body">
+            <div class="alert-icon">
+                    <span class="
+                            alert-warning-image
+                        ">
+                    </span>
+            </div>
+            <div class="d-flex alert-content-section">
+                    <div aria-live="assertive" class="alert-heading mb-1">
+                        Update Email
+                    </div>
+                <div aria-live="assertive" class="alert-content">
+                    <div class="alert-description">Looks like there is no email ID registered to this customer ID or the registered email ID is invalid.Visit Profile&gt;Personal&gt;Contacts to update</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script nonce="" type="text/javascript">
+        function closeServerAlert() {
+            $('#server-alerts') && $('#server-alerts').attr('hidden', true);
+        }
+
+        if(!document.querySelector('#server-alerts').classList.contains('alert-info') && !document.querySelector('#server-alerts').classList.contains('login-alert')) {
+            setTimeout(() => {
+                closeServerAlert()
+            }, 30000);
+        }
+     
+    </script>
+            </div>
+            <hr class="divider mt-4">
+            <div class="modal-footer p-0">
+                <div class="bb-button-bar justify-content-center mt-4">
+                    <button id="mfa-get-otp-btn" class="btn bb-button-bar__button btn-primary btn-unstyled ms-md-3 ms-0 mfa-channel-get-otp-btn">Get OTP
+                     </button>
+                    <button id="mfa-cancel-btn" class="btn bb-button-bar__button btn-secondary btn-unstyled me-md-0 mfa-channel-cancel-btn">
+                    Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script nonce="" type="text/javascript">
+        (function() {
+        // Click events delegation
+        document.body.addEventListener('click', function(event) {
+            const target = event.target;
+            
+            if (target.id === 'mfa-get-otp-btn' && target.classList.contains('mfa-channel-get-otp-btn')) {
+            event.preventDefault();
+            if (typeof mfaChannelSelectionController !== 'undefined' && 
+                typeof mfaChannelSelectionController.selectChannel === 'function') {
+                mfaChannelSelectionController.selectChannel();
+            }
+            }
+            
+            if (target.id === 'mfa-cancel-btn' && target.classList.contains('mfa-channel-cancel-btn')) {
+            event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && 
+                typeof kavachOTPController.onCancel === 'function') {
+                kavachOTPController.onCancel();
+            }
+            }
+        });
+
+        document.body.addEventListener('change', function(event) {
+            const target = event.target;
+            
+            // Channel selection radio button handler
+            if (target.name === 'channel-selection' || target.classList.contains('channel-option')) {
+            if (typeof mfaChannelSelectionController !== 'undefined' && 
+                typeof mfaChannelSelectionController.onChannelChange === 'function') {
+                mfaChannelSelectionController.onChannelChange(target.value, target);
+            }
+            }
+        });
+
+        // Keyboard events delegation for accessibility
+        document.body.addEventListener('keydown', function(event) {
+            const target = event.target;
+            
+            if (target.id === 'mfa-get-otp-btn' && target.classList.contains('mfa-channel-get-otp-btn') && 
+                (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            if (typeof mfaChannelSelectionController !== 'undefined' && 
+                typeof mfaChannelSelectionController.selectChannel === 'function') {
+                mfaChannelSelectionController.selectChannel();
+            }
+            }
+            
+            if (target.id === 'mfa-cancel-btn' && target.classList.contains('mfa-channel-cancel-btn') && 
+                (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault();
+                if (typeof kavachOTPController !== 'undefined' && 
+                    typeof kavachOTPController.onCancel === 'function') {
+                    kavachOTPController.onCancel();
+                }
+            }
+            
+            if ((target.classList.contains('channel-option') || target.name === 'channel-selection') &&
+                (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault();
+                target.checked = true;
+                target.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+        });
+        })();
+    </script>
+   <div id="mfa-debit-card-modal-header" hidden="">
+      <h2 id="mfa-debit-card-header-text" class="title bb-heading-2"></h2>
+   </div>
+   <div id="mfa-debit-card-modal-body" hidden="">
+      <div class="mfa-debit-card-container" data-bhscr-id="mfa_debit_card_page">
+         <div class="mt-4">
+            <div class="d-flex flex-row justify-content-center mb-2">
+               <span class="step-clock-img"></span>
+               <span id="debit-card-timer" class="clock-icon bb-subtitle"></span>
+            </div>
+            <div id="debit-card-progress-bar">
+               <div class="progress">
+                  <div class="progress-bar-timer"></div>
+               </div>
+            </div>
+         </div>
+         <div class="mt-4 w-100">
+            <div class="d-flex flex-column flex-gap-1">
+               <div>
+                  <label for="debit-card-drop-down" class="form-label">Debit Card</label>
+                  <select class="bb-dropdown__select form-control input-dropdown mfa-debit-card-dropdown" id="debit-card-drop-down" data-role="dropdown">
+                     <option value="" disabled="" selected="" hidden="" class="bb-dropdown-single-select__option-hidden">Please select a card</option>
+                  </select>
+                  <div id="debit-card-error" class="invalid-feedback error-message mt-2"></div>
+               </div>
+               <div class="d-flex flex-row flex-gap-1 mt-2">
+                  <div class="flex-fill">
+                     <label for="dc-expiry-date" class="form-label">Expiry Date</label>
+                     <input type="text" class="form-control mfa-debit-expiry-input" id="dc-expiry-date" name="dc-expiry-date" placeholder="MM/YY" autocomplete="off" maxlength="5">
+                     <div id="dc-expiry-date-error" class="invalid-feedback error-message mt-2"></div>
+                  </div>
+                  <div id="dc-atm-pin-container" class="flex-fill">
+                     <label for="dc-atm-pin" class="form-label">PIN</label>
+                     <input type="password" class="form-control mfa-debit-pin-input" id="dc-atm-pin" aria-label="Enter the PIN" name="dc-atm-pin" autocomplete="new-password" maxlength="4">
+                     <button type="button" class="eye-icon-slash bi-eye mfa-debit-pin-toggle" id="toggle-eye-icon-pin"></button>
+                     <div id="dc-atm-pin-error" class="invalid-feedback error-message mt-2"></div>
+                  </div>
+                  <div id="dc-atm-cvv-container" class="flex-fill">
+                     <label for="dc-atm-cvv" class="form-label">CVV</label>
+                     <div class="password-info">
+                     <span class="info-popup">It is a three digit number printed on the back of your HDFC debit card.</span>
+                     </div>
+                     <input type="password" class="form-control mfa-debit-cvv-input" id="dc-atm-cvv" aria-label="Enter the CVV" name="dc-atm-cvv" autocomplete="new-password" maxlength="3">
+                     <button type="button" class="eye-icon-slash mfa-debit-cvv-toggle" id="toggle-eye-icon-cvv"></button>
+                     <div id="dc-atm-cvv-error" class="invalid-feedback error-message mt-2"></div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <hr class="divider-hr my-4">
+         <div class="bb-button-bar bb-button-bar--center p-0 mt-4">
+            <button class="bb-button-bar__button btn btn-primary btn-md bb-text-semi-bold btn-unstyled mfa-debit-submit ms-md-3 ms-0" id="debit-card-submit-btn">
+               Submit</button>
+            <button class="bb-button-bar__button btn btn-secondary btn-md bb-text-semi-bold btn-unstyled mfa-debit-cancel me-md-0" id="debit-card-cancel-btn">
+               Cancel
+            </button>
+         </div>
+      </div>
+   </div>
+
+   <script nonce="" type="text/javascript">
+      (function() {
+      document.body.addEventListener('change', function(event) {
+         const target = event.target;
+         
+         if (target.id === 'debit-card-drop-down' && target.classList.contains('mfa-debit-card-dropdown')) {
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.validateDebitCard === 'function') {
+               mfaDebitCardController.validateDebitCard(target);
+            }
+         }
+      });
+
+      document.body.addEventListener('blur', function(event) {
+         const target = event.target;
+         
+         if (target.id === 'debit-card-drop-down' && target.classList.contains('mfa-debit-card-dropdown')) {
+            if (typeof mfaDebitCardController !== 'undefined' && 
+               typeof mfaDebitCardController.validateDebitCard === 'function') {
+               mfaDebitCardController.validateDebitCard(target);
+            }
+         }
+         
+         if (target.id === 'dc-expiry-date' && target.classList.contains('mfa-debit-expiry-input')) {
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.checkForPastDate === 'function') {
+               mfaDebitCardController.checkForPastDate(target);
+            }
+         }
+         
+         if (target.id === 'dc-atm-pin' && target.classList.contains('mfa-debit-pin-input')) {
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.checkPin === 'function') {
+               mfaDebitCardController.checkPin(target);
+            }
+         }
+         
+         if (target.id === 'dc-atm-cvv' && target.classList.contains('mfa-debit-cvv-input')) {
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.checkCVV === 'function') {
+               mfaDebitCardController.checkCVV(target);
+            }
+         }
+      }, true); // Capture phase for blur events
+
+      document.body.addEventListener('input', function(event) {
+         const target = event.target;
+         
+         if (target.id === 'dc-expiry-date' && target.classList.contains('mfa-debit-expiry-input')) {
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.validateExpiryDate === 'function') {
+               mfaDebitCardController.validateExpiryDate(event, target);
+            }
+         }
+         
+         if (target.id === 'dc-atm-pin' && target.classList.contains('mfa-debit-pin-input')) {
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.validatePinAndCVV === 'function') {
+               mfaDebitCardController.validatePinAndCVV(event, target);
+            }
+         }
+         
+         if (target.id === 'dc-atm-cvv' && target.classList.contains('mfa-debit-cvv-input')) {
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.validatePinAndCVV === 'function') {
+               mfaDebitCardController.validatePinAndCVV(event, target);
+            }
+         }
+      });
+
+      document.body.addEventListener('click', function(event) {
+         const target = event.target;
+         
+         if (target.id === 'toggle-eye-icon-pin' && target.classList.contains('mfa-debit-pin-toggle')) {
+            event.preventDefault();
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.togglePassword === 'function') {
+               mfaDebitCardController.togglePassword();
+            }
+         }
+         
+         if (target.id === 'toggle-eye-icon-cvv' && target.classList.contains('mfa-debit-cvv-toggle')) {
+            event.preventDefault();
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.togglePassword === 'function') {
+               mfaDebitCardController.togglePassword();
+            }
+         }
+         
+         if (target.id === 'debit-card-submit-btn' && target.classList.contains('mfa-debit-submit')) {
+            event.preventDefault();
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.submit === 'function') {
+               mfaDebitCardController.submit();
+            }
+         }
+         
+         if (target.id === 'debit-card-cancel-btn' && target.classList.contains('mfa-debit-cancel')) {
+            event.preventDefault();
+            if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onCancel === 'function') {
+               kavachOTPController.onCancel();
+            }
+         }
+      });
+
+      // Keyboard events delegation for accessibility
+      document.body.addEventListener('keydown', function(event) {
+         const target = event.target;
+         
+         if (target.id === 'toggle-eye-icon-pin' && target.classList.contains('mfa-debit-pin-toggle') && 
+             (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.togglePassword === 'function') {
+               mfaDebitCardController.togglePassword();
+            }
+         }
+         
+         if (target.id === 'toggle-eye-icon-cvv' && target.classList.contains('mfa-debit-cvv-toggle') && 
+             (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            if (typeof mfaDebitCardController !== 'undefined' && typeof mfaDebitCardController.togglePassword === 'function') {
+               mfaDebitCardController.togglePassword();
+            }
+         }
+      });
+      })();
+      </script>
+   <div id="mfa-validation-error-modal-header" hidden=""></div>
+   <div id="mfa-validation-error-modal-body" hidden="">
+      <div class="bb-block bb-block--lg text-center mt-0" data-bhscr-id="mfa_error_validation_page">
+         <img alt="success" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/failure_icon_updated.svg" loading="lazy">
+         <h2 id="validationErrorHeader" class="mt-3 bb-heading-3 bb-text-semi-bold"></h2>
+      </div>
+      <div class="bb-block bb-block--lg text-center mt-4" data-role="verification-error-modal__body">
+         <p id="validationErrorMessage" class="bb-text-default"></p>
+         <div class="contact-info bb-text-default">
+            <p id="callCustCareText">
+               For more assistance contact us on
+            </p>
+            <p id="domesticContactText">
+               Domestic: 1800 1600 / 1800 2600
+            </p>
+            <p id="internationalContactText">
+               International: +91 2261717606
+            </p>
+         </div>
+      </div>
+      <hr class="divider-hr my-4">
+      <div class="bb-button-bar bb-button-bar--center p-0 mt-4">
+         <button type="button" id="mfa-validation-ok-btn" data-role="confirm" data-restart-url="/auth/realms/retail/login-actions/restart?client_id=bb-web-client&amp;tab_id=YFyuoIurJhA" class="mfa-validation-ok-btn bb-button-bar__button btn btn-primary btn-md bb-text-semi-bold btn-unstyled ms-md-3 ms-0">
+            Back to Login
+         </button>
+      </div>
+   </div>
+
+<script nonce="" type="text/javascript">
+(function() {
+  document.body.addEventListener('click', function(event) {
+    if (event.target && event.target.id === 'mfa-validation-ok-btn' && event.target.classList.contains('mfa-validation-ok-btn')) {
+      event.preventDefault();
+      const restartUrl = event.target.getAttribute('data-restart-url');
+      if (restartUrl) {
+        window.location.href = restartUrl;
+      }
+    }
+  });
+})();
+</script>
+<div id="kavach-notification-modal-header" hidden="">
+    <header class="title bb-heading-2 mb-0 text-center" id="otp-header">Verify using App Notification</header>
+</div>
+<div id="kavach-notification-modal-body" hidden="">
+    <div class="otp-container" data-bhscr-id="kavach_verification_page">
+        <div class="mt-4">
+            <div class="d-flex flex-row justify-content-center mb-2">
+                <span class="step-clock-img"></span>
+                <span id="otp-timer" class="clock-icon bb-subtitle"></span>
+            </div>
+            <div id="otp-progress-bar">
+                <div class="progress">
+                    <div class="progress-bar-timer"></div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 d-flex">
+            <div class="d-flex me-2">
+                <img src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/mobile-notification.gif" width="160" height="160" alt="mobile_notification_logo" class="me-3 mt-2 mobile-gif" loading="lazy">
+                <div class="d-flex flex-column align-items-center stepper-margin">
+                    <img width="20" height="20" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/new-icon-kavach.svg" alt="bell_icon" loading="lazy">
+                    <img width="1" height="48" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/kavach-notification-stepper.svg" alt="connector_icon" loading="lazy">
+                    <img width="20" height="20" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/notification-bell-kavach.svg" alt="shield_icon" loading="lazy">
+                </div>
+            </div>
+            <div class="d-flex flex-column stepper-margin">
+                <div class="d-flex flex-column mb-4">
+                    <span id="kavach-verification-header-first" class="kavach-verification bb-text-default bb-text-semi-bold mb-1"></span>
+                    <span id="kavach-verification-desc-first" class="kavach-verification bb-subtitle"></span>
+                </div>
+                <div class="d-flex flex-column">
+                    <span class="bb-text-default bb-text-semi-bold mb-1 kavach-max-width-desc">Tap the bell icon &amp; confirm request (Login not needed)</span>
+                    <span class="bb-subtitle">Present on top-right corner of the login page</span>
+                </div>
+            </div>
+        </div>
+        <span class="d-block bb-text-default info-text text-center my-4">OR</span>
+        <span class="d-block info-text bb-text-default text-center kavach-footer-text-container w-100 mx-auto">Turn on your HDFC Bank App’s push notifications to 
+         receive timely alerts and updates. <a class="hyper-link" href="" target="_blank">Learn how</a></span>
+        <hr class="divider-hr my-4">
+        <div class="row justify-content-between">
+            <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 d-flex flex-column mb-4 align-items-start">
+                <span class="bb-text-default bb-text-semi-bold mb-1">Didn't receive the notification?</span>
+                <div class="d-flex align-items-center bb-subtitle bb-text-default" id="resendNotificationDisabled">
+                    <span class="text-info text-disable-color bb-text-semi-bold">Resend notification in</span>
+                    <span class="step-clock-img mx-2"></span>
+                    <span id="timerLeft">
+                    </span>
+                </div>
+                <a class="hyper-link bb-subtitle d-none kavach-verify-resend-link" id="resendNotification">Resend
+                    notification</a>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 d-flex flex-column">
+                <span class="bb-text-default bb-text-semi-bold mb-1">Unable to verify?</span>
+                <span class="bb-support bb-subtitle terms-conditions">
+                    Read <a class="bb-subtitle hyper-link" href="https://www.hdfcbank.com/personal/need-help/faqs" target="_blank">FAQs</a> or contact
+                    customer care at
+                    <span class="d-block bb-subtitle terms-conditions text-center">Domestic: 1800 1600 / 1800 2600 |
+                International: +91 2261717606
+            </span></span>
+            </div>
+        </div>
+        <hr class="divider-hr my-4">
+        <div class="bb-button-bar justify-content-center">
+            <button id="kavach-cancel-btn" bbbutton="" class="btn bb-button-bar__button btn-primary btn-unstyled kavach-verify-cancel-btn">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>
+
+<script nonce="" type="text/javascript">
+    (function() {
+    // Click events delegation
+    document.body.addEventListener('click', function(event) {
+        const target = event.target;
+        
+        if (target.id === 'resendNotification' && target.classList.contains('kavach-verify-resend-link')) {
+        event.preventDefault();
+        if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onResendClick === 'function') {
+            kavachOTPController.onResendClick();
+        }
+        }
+        
+        if (target.id === 'kavach-cancel-btn' && target.classList.contains('kavach-verify-cancel-btn')) {
+        event.preventDefault();
+        if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onCancel === 'function') {
+            kavachOTPController.onCancel();
+        }
+        }
+    });
+    })();
+</script>
+
+   <div id="mfa-general-error-modal-header" hidden=""></div>
+   <div id="mfa-general-error-modal-body" hidden="">
+      <div class="bb-block bb-block--lg text-center mt-0" data-bhscr-id="mfa_general_error_page">
+         <img alt="success" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/failure_icon_updated.svg" loading="lazy">
+         <h2 id="generalErrorHeader" class="mt-3 bb-heading-3 bb-text-semi-bold"></h2>
+         <div class="bb-block bb-block--lg text-center mt-4" data-role="verification-error-modal__body">
+            <p id="generalErrorMessage" class="bb-text-default"></p>
+            <p id="incorrectOtpBlocked" class="mt-4 bb-text-default bb-text-semi-bold text-center"></p>
+         </div>
+      </div>
+      <hr class="divider-hr my-4">
+
+      <div id="otpBlocked">
+      <div class="bb-button-bar text-center bb-button-bar--center p-0 mt-4">
+         <button type="button" id="okay-btn" data-role="okay" class="mfa-general-okay-btn bb-button-bar__button btn btn-primary btn-md bb-text-semi-bold btn-unstyled ms-md-3 ms-0">
+            Okay
+         </button>
+      </div>
+      </div>
+
+      <div id="nonOtpBlocked">
+        <div class="bb-button-bar bb-button-bar--center p-0 mt-4">
+            <button type="button" id="try-again-btn" data-role="confirm" class="mfa-general-try-again-btn bb-button-bar__button btn btn-primary btn-md bb-text-semi-bold btn-unstyled ms-md-3 ms-0">
+                Try again
+            </button>
+            <button type="button" id="close-btn" data-role="close" data-login-restart-url="/auth/realms/retail/login-actions/restart?client_id=bb-web-client&amp;tab_id=YFyuoIurJhA" class="mfa-general-close-btn bb-button-bar__button btn btn-secondary btn-md bb-text-semi-bold btn-unstyled me-md-0">
+                Close
+            </button>
+        </div>
+      </div>
+
+      <div class="w-100 bb-info-text bb-support bb-subtitle text-center mt-4">
+         <div>Read <a id="general-error-faq-link" href="https://www.hdfcbank.com/personal/need-help/net-banking-faqs" target="_blank" class="text-info bb-text-semi-bold">FAQs</a> or contact customer care at</div>
+         <div>
+            Domestic: 1800 1600 / 1800 2600 | International: +91 2261717606
+         </div>
+      </div>
+   </div>
+   <script nonce="" type="text/javascript">
+      (function() {
+      // Function to restart journey
+      function restartJourney() {
+         const decodedUrl = decodeURIComponent('/auth/realms/retail/login-actions/reset-credentials?client_id=bb-web-client&amp;tab_id=YFyuoIurJhA&amp;cred_type=reset-password')?.toString()?.replaceAll('&amp;', '&');
+         const url = new URL(window.location.origin + decodedUrl);
+         if (url) {
+            url.searchParams.delete('tab_id');
+            window.location.href = url;
+         }
+      }
+
+      // Function to navigate to login restart URL
+      function navigateToLoginRestart() {
+         const closeButton = document.getElementById('close-btn');
+         const encodedUrl = closeButton.getAttribute('data-login-restart-url');
+         const loginRestartUrl = encodedUrl;
+         if (loginRestartUrl) {
+            window.location.href = loginRestartUrl;
+         }
+      }
+
+      // Click events delegation
+      document.body.addEventListener('click', function(event) {
+         const target = event.target;
+         
+         // Okay button handler (OTP blocked scenario)
+         if (target.id === 'okay-btn' && target.classList.contains('mfa-general-okay-btn')) {
+            event.preventDefault();
+            restartJourney();
+         }
+         
+         // Try Again button handler (non-OTP blocked scenario)
+         if (target.id === 'try-again-btn' && target.classList.contains('mfa-general-try-again-btn')) {
+            event.preventDefault();
+            restartJourney();
+         }
+         
+         // Close button handler (non-OTP blocked scenario)
+         if (target.id === 'close-btn' && target.classList.contains('mfa-general-close-btn')) {
+            event.preventDefault();
+            navigateToLoginRestart();
+         }
+      });
+
+      // Keyboard events delegation for accessibility
+      document.body.addEventListener('keydown', function(event) {
+         const target = event.target;
+         
+         // Okay button keyboard support
+         if (target.id === 'okay-btn' && target.classList.contains('mfa-general-okay-btn') && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            restartJourney();
+         }
+         
+         // Try Again button keyboard support
+         if (target.id === 'try-again-btn' && target.classList.contains('mfa-general-try-again-btn') && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            restartJourney();
+         }
+         
+         // Close button keyboard support
+         if (target.id === 'close-btn' && target.classList.contains('mfa-general-close-btn') && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            navigateToLoginRestart();
+         }
+      });
+      })();
+</script>
+    <div id="bb-cancel-modal-header" hidden="">
+     <div class="d-flex flex-column align-items-center w-100" data-bhscr-id="transaction_cancel_page">
+        <img alt="" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/warning_icon.svg" loading="lazy">
+        <div class="mt-3 text-center bb-text-semi-bold bb-heading-3" id="cancel-head">
+          Cancel Transaction
+        </div>
+     </div>
+    </div>
+    <div id="bb-cancel-modal-body" hidden="">
+        <div class="my-4 text-center">
+            <div class="bb-text-default" id="cancel-desc">
+               Sure you want to cancel?
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="bb-button-bar bb-button-bar--center p-0">
+                <button type="button" id="mfa-cancel-btn" data-url="/auth/realms/retail/login-actions/restart?client_id=bb-web-client&amp;tab_id=YFyuoIurJhA" class="bb-button-bar__button btn btn-primary btn-md bb-text-semi-bold btn-unstyled mfa-cancel cancel-txn-mfa-cancel-btn">Yes, cancel</button>
+                <button type="button" id="mfa-kavach-cancel-btn" data-url="/auth/realms/retail/login-actions/restart?client_id=bb-web-client&amp;tab_id=YFyuoIurJhA" class="bb-button-bar__button btn btn-primary btn-md bb-text-semi-bold btn-unstyled d-none mfa-kavach-cancel cancel-txn-mfa-kavach-cancel-btn">Yes, cancel</button>
+            <button type="button" id="dont-close-btn" data-role="dont-confirm" class="bb-button-bar__button btn btn-secondary btn-md bb-text-semi-bold btn-unstyled me-0 me-sm-3 cancel-txn-dont-close-btn">No, don't cancel</button>
+        </div>
+    </div>
+    <script nonce="" type="text/javascript">
+        (function() {
+            // Click events delegation
+            document.body.addEventListener('click', function(event) {
+                const target = event.target;
+                
+                if (target.id === 'mfa-cancel-btn' && target.classList.contains('cancel-txn-mfa-cancel-btn')) {
+                    event.preventDefault();
+                    if (typeof prmController !== 'undefined' && typeof prmController.handleCancelTransaction === 'function') {
+                        const url = target.getAttribute('data-url');
+                        prmController.handleCancelTransaction(url);
+                    }
+                }
+                
+                if (target.id === 'mfa-kavach-cancel-btn' && target.classList.contains('cancel-txn-mfa-kavach-cancel-btn')) {
+                    event.preventDefault();
+                    if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onCancelKavachFlow === 'function') {
+                        const url = target.getAttribute('data-url');
+                        kavachOTPController.onCancelKavachFlow(url);
+                    }
+                }
+
+                if (target.id === 'simple-cancel-btn' && target.classList.contains('cancel-txn-simple-cancel-btn')) {
+                    event.preventDefault();
+                    const url = target.getAttribute('data-url');
+                    window.location.href = url;
+                }
+                
+                if (target.id === 'kavach-cancel-btn' && target.classList.contains('cancel-txn-kavach-cancel-btn')) {
+                    event.preventDefault();
+                    if (typeof kavachOTPController !== 'undefined' && typeof kavachOTPController.onCancelKavachFlow === 'function') {
+                        const url = target.getAttribute('data-url');
+                        kavachOTPController.onCancelKavachFlow(url);
+                    }
+                }
+                
+                if (target.id === 'dont-close-btn' && target.classList.contains('cancel-txn-dont-close-btn')) {
+                    event.preventDefault();
+                    if (typeof modalController !== 'undefined' && typeof modalController.hideChildModal === 'function') {
+                        modalController.hideChildModal();
+                    }
+                }
+            });
+        })();
+    </script>
+    </div>
+                    </div>
+            </div>
+<div id="bb-compatible-browsers-modal-header" hidden="">
+   <div id="browser-compatible-header" class="w-100 bb-block mb-4 mt-0 d-flex justify-content-between align-items-center">
+      <div class="pt-1 pb-1 bb-heading-2">
+         Compatible Browsers
+      </div>
+      <div id="cross-icon" class="compatible-browsers-cross cross-icon compat-browsers-close-icon"></div>
+   </div>
+   <div id="browser-compatible-warning-header" class="w-100 bb-block text-center">
+        <img alt="" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/warning_icon.svg" loading="lazy">
+        <h2 class="mt-3 bb-heading-2"> 
+          Upgrade browser
+        </h2>
+   </div>
+</div>
+<div id="bb-compatible-browsers-modal-body" hidden="">
+   <div>
+      <div id="browser-compatible-body" class="bb-block bb-text-default mb-3" data-role="compatible-browsers-modal__body">
+         For the best experience, use one of the following browser versions.
+      </div>
+      <div id="browser-compatible-warning-body" class="bb-block bb-text-default mb-4 text-center" data-role="compatible-browsers-modal__body">
+         You're using an older browser version which may not fully support the website. For the best experience, update your browser or use one of the following versions.
+      </div>
+      <div class="browser-grid-container">
+         <div class="browser-list-partition">
+            <div class="browser-grid-item browser-grid-border">
+               <img class="browser-icon" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/img/chrome.svg" loading="lazy">
+               <div>Google Chrome</div>
+               <div class="bb-text-default terms-conditions">Version 125+</div>
+            </div>
+            <div class="browser-grid-item browser-grid-border browser-edge">
+               <img class="browser-icon" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/img/edge.svg" loading="lazy">
+               <div>Microsoft Edge</div>
+               <div class="bb-text-default terms-conditions">Version 125+</div>
+            </div>
+         </div>
+         <hr class="browser-mobile-view-divider mt-1 mb-1">
+         <div class="browser-list-partition">
+            <div class="browser-grid-item browser-grid-border">
+               <img class="browser-icon" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/img/safari.svg" loading="lazy">
+               <div>Safari</div>
+               <div class="bb-text-default terms-conditions">Version 17.6+</div>
+            </div>
+            <div class="browser-grid-item">
+               <img class="browser-icon" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/img/firefox.svg" loading="lazy">
+               <div>Mozilla Firefox</div>
+               <div class="bb-text-default terms-conditions">Version 126+</div>
+            </div>
+         </div>
+      </div>
+      <hr class="my-4">
+      <div class="bb-button-bar bb-button-bar--center">
+         <button id="browser-model-close-btn" class="btn btn-primary btn-md btn-unstyled w-100 w-sm-auto compat-browsers-close-btn">Okay</button>
+      </div>
+   </div>
+</div>
+<script nonce="" type="text/javascript">
+    (function() {
+        // Click events delegation
+        document.body.addEventListener('click', function(event) {
+            const target = event.target;
+            
+            if (target.id === 'cross-icon' && target.classList.contains('compat-browsers-close-icon')) {
+                if (typeof loginController !== 'undefined' && typeof loginController.hideCompatibleBrowsersModal === 'function') {
+                    loginController.hideCompatibleBrowsersModal();
+                }
+            }
+            
+            if (target.id === 'browser-model-close-btn' && target.classList.contains('compat-browsers-close-btn')) {
+                if (typeof loginController !== 'undefined' && typeof loginController.hideCompatibleBrowsersModal === 'function') {
+                    loginController.hideCompatibleBrowsersModal();
+                }
+            }
+        });
+    })();
+</script>
+<hr class="bb-block bb-block--lg identity-separator">
+<div class="grid-item align-items-center">
+    <span class="security-image">
+        <img alt="" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/digicert_icon.png" width="136" height="50" fetchpriority="high">
+    </span>
+    <span class="security-text">
+        <div class="mb-1">Your security is our priority</div>
+        <div><a href="https://www.hdfcbank.com/personal/useful-links/security" target="_blank" class="hyper-link security-link" aria-label="Know more about our security">Know More</a></div>
+    </span>
+</div>
+<hr class="bb-block bb-block--lg identity-separator">
+<div class="footer-msg">
+    © Copyright HDFC Bank Ltd. | 
+    <a href="https://www.hdfcbank.com/personal/useful-links/terms-and-conditions" target="_blank" class="terms-conditions tc-link">Terms and Conditions </a> | 
+    <a href="https://www.hdfcbank.com/personal/useful-links/privacy" target="_blank" class="terms-conditions privacy-link">Privacy Policy</a> | 
+    <a href="javascript:void(0)" id="compatibleBrowsersLink" class="terms-conditions footer-compatible-browsers-link">Compatible Browsers</a>
+</div>
+
+<script nonce="" type="text/javascript">
+    (function() {
+        // Event delegation for click events
+        document.body.addEventListener('click', function(event) {
+            const target = event.target;
+            
+            if (target.id === 'compatibleBrowsersLink' && target.classList.contains('footer-compatible-browsers-link')) {
+                if (typeof loginController !== 'undefined' && typeof loginController.onCompatibleBrowsers === 'function') {
+                    event.preventDefault();
+                    loginController.onCompatibleBrowsers(event);
+                }
+            }
+        });
+    })();
+</script>
+        </div>
+
+                <div id="kc-info" class="">
+                  <div id="kc-info-wrapper" class="">
+                  </div>
+                </div>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <div id="bb-modal" aria-modal="true">
+      <div aria-hidden="true" class="modal-backdrop fade show"></div>
+      <div id="bb-alert-dialog" aria-labelledby="bb-modal-header" aria-describedby="bb-modal-body" role="alertdialog" tabindex="0" class="modal fade show" style="display: block" aria-modal="true">
+          <div class="modal-dialog modal-dialog-centered" data-role="login-template__modal">
+              <div class="modal-content">
+                  <div class="modal-header" id="bb-modal-header">
+    <header class="title bb-heading-2 text-center mb-0" id="otp-header">Please verify yourself</header>
+  </div>
+                  <div class="modal-body" id="bb-modal-body">
+    <div class="otp-container" data-bhscr-id="mfa_otp_verification_page">
+      <div class="mt-4">
+        <div class="d-flex flex-row justify-content-center mb-2">
+          <span class="step-clock-img"></span>
+          <span id="otp-timer" class="clock-icon bb-subtitle">15 secs left</span>
+        </div>
+        <div id="otp-progress-bar">
+          <div class="progress">
+            <div class="progress-bar-timer" style="width: 15%; background-color: rgb(226, 40, 83);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="justify-content-center d-flex mt-4 w-100 key-space">
+        <form [formgroup]="form" class="form-width" onsubmit="return false;">
+          <div id="otpMessageContainer" class="bb-text-default text-center mb-3">Enter the 6-digit OTP sent to your mobile number <span class="bb-text-semi-bold">*********401</span></div>
+          <div class="d-flex justify-content-center w-100 flex-nowrap">
+            <div class="d-flex flex-column input-wrapper">
+              <div class="d-flex align-items-center">
+                <input type="text" title="Enter OTP" class="form-control password-otp w-268px mfa-otp-input border-danger" minlength="1" maxlength="6" aria-required="true" autocomplete="off" id="otpValue" value="" autofocus="" data-listener-added="true">
+              </div>
+              <div>
+                <span class="bb-subtitle text-danger justify-content-center mt-2 d-flex" id="required-error">
+                  Please enter the 6-digit OTP.
+                </span>
+                <span class="bb-subtitle d-none justify-content-center mt-2" id="attemptsText">
+                  <span class="text-danger" aria-label="You have entered incorrect OTP.">You have entered incorrect
+                    OTP.</span>
+                  <span class="text-info text-disable-color" id="attempts-left">
+                  </span>
+                </span>
+                <span class="d-none bb-subtitle text-info text-center mt-3 text-disable-color" id="exhaustAttempts" aria-label="You have exhausted all the attempts for Resend OTP.">
+                  You have exhausted all the attempts for Resend OTP.
+                </span>
+              </div>
+            </div>
+            <button type="button" id="pinEl-eye-icon" aria-label="Hide OTP" class="eye-icon-open mfa-otp-eye-toggle mt-2 ms-2">
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="align-items-center justify-content-center bb-text-default mt-4 d-none" id="resendOtpDisabled">
+        <span class="text-info text-disable-color">
+          <span class="bb-text-semi-bold">Resend OTP</span>&nbsp;in</span>
+        <span class="step-clock-img mx-2"></span>
+        <span id="displayOtpTimer" class="bb-text-semi-bold">0 sec</span>
+      </div>
+      <span class="text-center mt-3 d-block" id="resendOtp">
+        <a tabindex="0" id="resend-link" title="resend otp" class="resend-link mfa-otp-resend">Resend OTP</a>
+        <span class="bb-subtitle text-info text-disable-color" id="attemptsLeft"> (2 attempts left)</span>
+      </span>
+    </div>
+    <hr class="divider mt-4">
+    <div class="text-center modal-footer-btn-section">
+      <div class="modal-footer p-0">
+        <div class="bb-button-bar justify-content-center mt-4">
+          <button class="btn bb-button-bar__button btn-primary btn-unstyled mfa-otp-submit ms-md-3 ms-0" id="otp-submit-btn">
+            Submit</button>
+          <button class="btn bb-button-bar__button btn-secondary btn-unstyled mfa-otp-cancel me-md-0" id="otp-cancel-btn">
+            Cancel
+          </button>
+        </div>
+      </div>
+      <div class="bb-block text-center mt-4" data-role="verification-error-modal__body">
+        <p class="bb-subtitle bb-info-text mb-0">
+          Read <a id="mfa-otp-faq-link" href="https://www.hdfcbank.com/personal/need-help/net-banking-faqs" target="_blank" class="hyper-link bb-text-semi-bold mfa-otp-faq">FAQs</a> or contact customer care at
+          <br>
+          <span>
+            Domestic: 1800 1600 / 1800 2600
+          </span> |
+          <span>
+            International: +91 2261717606
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+  </div>
+  
+  <noscript>
+    <style type="text/css"> #layout-container { display: none; } body { background: #f3f6f9; } </style>
+    <div class="nojs-msg">
+      <img class="logo" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/hdfc-logo.svg" alt="" />
+      <div class="browser-settings">
+        <img src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/browser-setting-logo.svg" alt="" />
+      </div>
+      <h2 class="bb-heading-2">Enable Javascript from browser settings to continue with NetBanking</h2>
+      <p>
+        Javascript is currently disabled on your browser. Enable it by following the path below: <br/><br/>
+        <strong>Browser menu (⋮ or ☰) > Settings > Search for JavaScript > Enable / Allow.</strong>
+      </p>
+    </div>
+  </noscript>
+
+
+
+
+    <div id="multi-tab-active-session-alert-modal" aria-modal="true">
+        <div id="bb-multi-tab-error-modal-header" hidden=""></div>
+        <div id="bb-multi-tab-error-modal-body" hidden="">
+            <div class="bb-block bb-block--lg text-center mt-0">
+                <img alt="success" src="/auth/resources/ctzsm/login/hdfc-retail-web/assets/primary-device.svg" loading="lazy">
+                <h2 class="mt-4 bb-heading-2 bb-default-black">
+                    Another Login Detected
+                </h2>
+            </div>
+            <div class="bb-block bb-block--lg text-center mt-4" data-role="verification-error-modal__body">
+                <p class="bb-text-default bb-default-black">Looks like another active NetBanking session is running. Please close the other active session to continue here.</p>
+            </div>
+            <hr class="divider">
+            <div class="text-center mt-4 modal-footer-btn-section footer-buttons">
+                <button type="button" id="proceedBtn" data-role="confirm" data-nav-url="/auth/realms/retail/login-actions/restart?client_id=bb-web-client&amp;tab_id=YFyuoIurJhA" class="mb-3 mb-md-0 confirm-button bb-button-bar__button btn btn-primary btn-md bb-text-semi-bold btn-unstyled me-3 multi-tab-proceed-btn">Okay</button>
+            </div>
+        </div>
+    </div>
+    <script nonce="" type="text/javascript">
+        (function() {
+            // Click events delegation
+            document.body.addEventListener('click', function(event) {
+                const target = event.target;
+                
+                // Proceed button event listener
+                if (target.id === 'proceedBtn' && target.classList.contains('multi-tab-proceed-btn')) {
+                    if (typeof loginController !== 'undefined' && typeof loginController.multiTabModalOkayAction === 'function') {
+                        const navigationUrl = target.getAttribute('data-nav-url')
+                        loginController.multiTabModalOkayAction(event, {
+                            url: navigationUrl
+                        });
+                    }
+                }
+            });
+        })();
+    </script>
+</body></html>
